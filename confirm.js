@@ -11,10 +11,6 @@
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbxi-XidVNt5O5QgqWX2Q7AxgvgE4CeUgcNRVTkpfK_G4opo1XjTwOyEbTPtx3rodjcp6w/exec';
   var MSG = {
-    held:     'Got it. Your place is held. I\'ll email you when your round opens.',
-    late:     'Got it, you\'re on the list. I\'ll email you when your round opens.',
-    overseas: 'Thanks! Overseas shipping isn\'t set up yet, so you\'re on the stand-by list. I\'ll email you as soon as it is.',
-    off:      'You\'re off the list. Thanks for the interest. If you change your mind, you can sign up again at overclockdash.com.',
     badlink:  'This link didn\'t work. Reply to my email and I\'ll sort it out.',
     failed:   'Something went wrong saving your answers. Please try again in a minute, or reply to my email and I\'ll take care of it.'
   };
@@ -29,6 +25,20 @@
     var p = document.createElement('p'); p.textContent = MSG[key]; msg.appendChild(p);
     var s = document.createElement('p'); s.textContent = thanks ? 'Thanks, Derek' : 'Derek'; msg.appendChild(s);
     msg.hidden = false;
+  }
+  // full success screen (wording from the presale chat, 2026-12-02)
+  var DONE = {
+    held:     ['You\'re in!', 'Thanks for confirming. Your place on the list is held. People like you are what make OVERCLOCK possible, and I can\'t wait to get one into your dash. Watch your inbox: your deposit invite comes around mid-December, with your firm ship date.'],
+    late:     ['You\'re on the list!', 'Thanks for confirming. I\'ll send your deposit invite as soon as your spot comes up, with your firm ship date.'],
+    overseas: ['Thanks for sticking with OVERCLOCK!', 'Overseas shipping isn\'t set up yet, so you\'re on the stand-by list. I haven\'t forgotten you, and I\'ll email you as soon as it is.'],
+    off:      ['You\'re off the list', 'Thanks for the interest. If you change your mind, you can sign up again at overclockdash.com.']
+  };
+  function done(key) {
+    ['cf-h1', 'cf-intro', 'cf-deadline', 'cf-wait', 'cf-form', 'cf-msg'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; });
+    $('cf-done-h').textContent = DONE[key][0];
+    $('cf-done-p').textContent = DONE[key][1];
+    var box = $('cf-done'); box.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' }); box.focus({ preventScroll: true });
   }
   function badLink() { wait.hidden = true; form.hidden = true; say('badlink', false); }
 
@@ -82,11 +92,9 @@
       .then(function (d) {
         busy = false;
         if (d && d.ok) {
-          form.hidden = true; $('cf-deadline').hidden = true;
-          if (want === 'No') say('off', true);
-          else if (val('ship') === 'Overseas') say('overseas', true);
-          else say(d.onTime === false ? 'late' : 'held', true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (want === 'No') done('off');
+          else if (val('ship') === 'Overseas') done('overseas');
+          else done(d.onTime === false ? 'late' : 'held');
         } else if (d && d.error === 'bad_code') { badLink(); }
         else { go.disabled = false; say('failed', false); }
       })
