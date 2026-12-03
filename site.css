@@ -421,6 +421,7 @@ footer.foot-small { border-top: 0; background: #0b0b0b; }
 .photo-band a:hover img { transform: scale(1.03); }
 .photo-more { margin-top: 16px; }
 .photo-more a { color: var(--amber); font-weight: 700; font-size: 20px; text-decoration: none; }
+.photo-more a.btn:not(.ghost) { color: #000; }
 @media (max-width: 700px) { .photo-band { grid-template-columns: 1fr 1fr; } .photo-band a:first-child { grid-column: 1 / -1; } }
 @media (min-width: 901px) { section.page:has(> .lead-row) > .photo-band { grid-column: 1 / -1; } }
 
@@ -434,7 +435,7 @@ footer.foot-small { border-top: 0; background: #0b0b0b; }
   /* engine: one big screen across, the list under it in three columns */
   #engine.page { display: block; }
   #engine.page > .lead-row { display: block; }
-  #engine.page > .lead-row > .lead-shot { position: static; max-width: 860px; width: calc(100% - 2 * var(--margin)); margin: 40px auto 0; justify-self: auto; }
+  #engine.page > .lead-row > .lead-shot { position: static; max-width: 860px; width: 100%; margin: 40px auto 0; justify-self: auto; }
   #engine.page > .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 48px; }
   #engine.page > .feat li { grid-column: span 1; }
 }
@@ -742,3 +743,16 @@ h2[id] { scroll-margin-top: 20px; }
 @keyframes pvhNudge { 0%, 100% { margin-left: 0; } 50% { margin-left: 8px; } }
 @media (prefers-reduced-motion: reduce) { .pvh-arrow { animation: none; } }
 .pvf-tip { color: var(--muted); font-size: 14px; margin-left: 14px; }
+
+/* home: four feature cards under IT'S A COMPUTER (2026-12-02) */
+.fcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 var(--margin); margin-top: 28px; }
+section.page > .fcards { grid-column: 1 / -1; }
+.fcard { display: flex; flex-direction: column; background: var(--panel); border-top: 3px solid var(--amber); padding: 18px; color: var(--ink); text-decoration: none; }
+.fcard img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #000; border: 1px solid #2a2a2a; border-radius: 6px; }
+.fcard h3 { font-size: 22px; font-weight: 700; color: var(--amber); margin-top: 16px; letter-spacing: .02em; }
+.fcard p { font-size: 19px; line-height: 1.45; margin-top: 8px; flex: 1 0 auto; }
+.fcard-go { margin-top: 14px; color: var(--amber); font-weight: 700; font-size: 17px; }
+.fcard:hover { background: var(--panel-3, #1c1c1c); }
+.fcard:hover .fcard-go { text-decoration: underline; }
+@media (max-width: 1000px) { .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fcards { grid-template-columns: 1fr; } }
