@@ -1,4 +1,4 @@
-// GAMES page: the four arcade games from the clock, on the clock's own game code
+// GAMES page: the five arcade games from the clock, on the clock's own game code
 // (built for the browser by tools/layout/arc_web/build_site.sh in the firmware repo).
 (function () {
   'use strict';
@@ -15,7 +15,8 @@
     'A brick breaker. <b>Turn</b> to move the paddle. <b>Push</b> to launch the ball.',
     'A duel against one to three computer riders. Every bike leaves a wall behind it. <b>Turn</b> to steer left or right, and stay off the walls.',
     'Trail driving, seen from above. <b>Turn</b> to steer.',
-    'Set the lander down gently. <b>Turn</b> to tilt it. <b>Push</b> for one burn of the engine.'
+    'Set the lander down gently. <b>Turn</b> to tilt it. <b>Push</b> for one burn of the engine.',
+    'Ride the edge of a tunnel through space. <b>Turn</b> to move round the edge. Your gun fires by itself. Every fifth level is a boss.'
   ];
 
   // ── saved scores: the games' own saved values, kept in this browser ───────
