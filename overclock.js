@@ -164,6 +164,7 @@
         m.ENV.EMU_NVS = NVS_PATH;
         m.ENV.EMU_TIME = timeString(timeAt);
         if (opts.serial) m.ENV.EMU_SERIAL = '1';   // the firmware's serial log to the console (debugging)
+        if (opts.fw === 'v2') m.ENV.EMU_COPRO = '1';   // 0.99.197 (website chat): the V2 board's coprocessor link on, no programming clip
         if (saved) m.FS.writeFile(NVS_PATH, saved);
       }],
     });
