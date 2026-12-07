@@ -47,6 +47,8 @@
         <li><a href="#watch">Towing alerts for trans and coolant temps</a></li>
         <li><a href="#temps">Outside temperature and an ice warning</a></li>
         <li><a href="#temps">Two temperature probes included, room for 8 sensors</a></li>
+        <li><a href="#tires">Tire pressure and low tire warnings (add Tesla sensors)</a></li>
+        <li><a href="#trail">STREET and TRAIL tire modes for airing down</a></li>
         <li><a href="#boost">Add a boost sensor that reads true at any altitude</a></li>
       </ul></div>
       <div><h3><a href="#recorded">GPS AND LOGGING</a></h3><ul>
@@ -174,6 +176,82 @@
       <li><b>Which probes and senders?</b> <a href="senders.html">See the ones it supports today.</a></li>
       <li><b>Coming next.</b> Humidity and dew point from a 3in1 sensor.</li>
     </ul>
+  </section>
+
+  <section class="page" id="tires">
+    <div class="head in"><h2>TIRE PRESSURE</h2></div>
+    <p class="sub">Live pressure and temperature for every tire, from the same in-wheel Bluetooth sensors Tesla uses, plus a full-screen warning the moment a tire drops.</p>
+    <div class="photo-band in trans-shots">
+      <figure><img src="pages/tires/real-tires-app.webp" width="1200" height="900" alt="The TIRES app in a 4Runner, STREET mode: three tires at 34 to 36 PSI, the rear right at 23 in amber, REAR RIGHT LOW" loading="lazy" decoding="async"><figcaption>The TIRES app: APPS, then TRUCK, then TIRES.</figcaption></figure>
+      <figure><img src="pages/tires/real-clock-tires.webp" width="1200" height="900" alt="The clock TIRES page at night: the time in green, a tire in each corner, the rear right in amber at 23 PSI" loading="lazy" decoding="async"><figcaption>The clock TIRES page. Turn it on with the clock's other pages.</figcaption></figure>
+    </div>
+    <ul class="feat in">
+      <li><b>Nothing extra to plug in.</b> OVERCLOCK V2's second chip listens for the sensors. No extra box, no dongle, no phone.</li>
+      <li><b>Pressure and temperature</b> on every tire, in PSI or kPa to match the rest of the clock.</li>
+      <li><b>Right in the mountains.</b> The clock uses your GPS altitude, so the numbers match a tire gauge at any elevation.</li>
+      <li><b>Still there after key-off.</b> Readings stay on screen. Anything older than 10 minutes turns grey, so you know it's the last reading, not a live one.</li>
+      <li><b>Colors at a glance.</b> Amber is low or high. Red is losing air, or low in TRAIL mode.</li>
+      <li><b>Four wheels plus a spare.</b> The spare is shown but never warns. Tires don't need the Bluetooth OBD2 dongle.</li>
+    </ul>
+  </section>
+
+  <section class="page" id="tire-warnings">
+    <div class="head in"><h2>LOW TIRE AND LOSING AIR</h2></div>
+    <p class="sub">The whole screen takes over, so you see it from the driver's seat without reading small text.</p>
+    <div class="photo-band in trans-shots">
+      <figure><img src="pages/tires/losing-air.gif" width="640" height="480" alt="LOSING AIR in red: FRONT LEFT, 19 PSI, down 9 in 4 minutes, the front left tire pulsing" loading="lazy" decoding="async"><figcaption>LOSING AIR: down 4 PSI or more within 5 minutes while moving.</figcaption></figure>
+      <figure><img src="pages/tires/low-tire.gif" width="640" height="480" alt="LOW TIRE in amber: REAR RIGHT, 24 PSI, warns under 26, the rear right tire pulsing" loading="lazy" decoding="async"><figcaption>LOW TIRE: under your low line.</figcaption></figure>
+    </div>
+    <ul class="feat in">
+      <li><b>Catches a puncture early.</b> LOSING AIR goes off before the tire is actually low.</li>
+      <li><b>Which tire, in words,</b> with the pressure big and one line on why.</li>
+      <li><b>Click to dismiss.</b> That tire stays quiet until it recovers. The others still warn.</li>
+      <li><b>Two tires in trouble?</b> Losing air comes first, then the lowest tire.</li>
+      <li><b>Airing down won't set it off.</b> Losing air only counts while you're moving.</li>
+      <li><b>High pressure</b> shows amber on the TIRES page without taking over the screen.</li>
+    </ul>
+  </section>
+
+  <section class="page" id="trail">
+    <div class="head in"><h2>STREET AND TRAIL</h2></div>
+    <p class="sub">Aired down for the trail, every tire is low by street standards. TRAIL moves the line down so the clock only warns about a tire that's really in trouble.</p>
+    <ul class="feat in">
+      <li><b>STREET.</b> Warns under 26 PSI. Shows a tire over 45 PSI in amber.</li>
+      <li><b>TRAIL.</b> Warns under 12 PSI, in red, because that low off-road risks the bead or the rim. No high limit.</li>
+      <li><b>Switch with the knob.</b> On the TIRES page, click, turn to pick, click to take it. The mode shows in the top right corner.</li>
+      <li><b>Back to STREET by itself.</b> Air up at the trailhead and once every tire has read over 26 for 3 minutes, it's set for the highway.</li>
+      <li><b>Your own numbers.</b> SETTINGS, then SENSORS, then TPMS. Street low 15 to 60, street high 30 to 90, trail low 4 to 30 PSI.</li>
+      <li><b>Losing air works the same</b> in both modes.</li>
+    </ul>
+  </section>
+
+  <section class="page" id="tire-sensors">
+    <div class="head in"><h2>WHICH SENSORS, AND SETUP</h2></div>
+    <p class="sub">OVERCLOCK reads Tesla's Bluetooth tire sensors, the type used on 2021 and newer Model 3, Model Y, Model S and Model X. No other tire sensors work.</p>
+    <ul class="feat in">
+      <li><b>Part numbers to match</b> on the listing or the sensor label: 1490701-01-C, 1490701-01-B, 1490701-00-B, 1472547.</li>
+      <li><b>Not the older Tesla sensors.</b> 2020 and earlier use 315 or 433 MHz radio, not Bluetooth. If the listing says 433 MHz or 315 MHz, it's the wrong one.</li>
+      <li><b>Buy four,</b> or five to show the spare.</li>
+      <li><b>Any standard wheel</b> with a normal valve hole. A tire shop mounts them with the tire off the rim.</li>
+      <li><b>Needs OVERCLOCK V2.</b></li>
+    </ul>
+    <div class="photo-band in trans-shots">
+      <figure><img src="pages/tires/sensors-box.webp" width="1200" height="900" alt="A box of four Tesla Bluetooth tire sensors, model 1472547" loading="lazy" decoding="async"><figcaption>A set of four.</figcaption></figure>
+      <figure><img src="pages/tires/sensor-label.webp" width="1200" height="900" alt="A Tesla tire sensor in hand, label showing Model 1472547 and 1490701-01-C" loading="lazy" decoding="async"><figcaption>Check the label: 1490701-01-C, model 1472547.</figcaption></figure>
+      <figure><img src="pages/tires/sensor-on-rim.webp" width="1200" height="900" alt="A tire sensor on the valve inside the rim, on a tire machine before the tire goes back on" loading="lazy" decoding="async"><figcaption>On the rim at the tire shop, before the tire goes on.</figcaption></figure>
+    </div>
+    <p class="sub">SET UP TIRES teaches the clock which sensor is on which wheel. Do it once after the sensors are in.</p>
+    <div class="photo-band in band-tight" style="grid-template-columns: 1fr">
+      <video data-play src="video/tire-setup.mp4" poster="video/tire-setup-poster.jpg" muted loop playsinline preload="none" width="1200" height="680" style="width:100%;height:auto;display:block" aria-label="SET UP TIRES from start to finish: drive to find four sensors, park, then each wheel glows red until air is let out and turns green with SAVED"></video>
+    </div>
+    <ol class="install-steps in">
+      <li><b>Start it.</b> SETTINGS, then SENSORS, then TPMS, then SENSORS, then SET UP TIRES.</li>
+      <li><b>Drive over 15 MPH.</b> The clock counts the sensors as it finds them, up to four.</li>
+      <li><b>Park.</b> A short countdown lets the sensors settle.</li>
+      <li><b>Let a little air out of the tire it names.</b> The edge of the screen glows red while it waits, bright enough to see from the tire.</li>
+      <li><b>Look for green.</b> The edge turns green with a big SAVED, then it names the next wheel.</li>
+      <li><b>Spare, if you want it,</b> then air the tires back up. Hold the knob to stop at any step; wheels already saved stay saved.</li>
+    </ol>
   </section>
 
   <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
