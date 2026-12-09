@@ -7,6 +7,9 @@
 
   // ── the clock ─────────────────────────────────────────────────────────────
   let clock = null, currentCase = '4runner';
+  // Which page the page last sent the clock to. Null once the knob is used, since it can change pages.
+  // TIP THE TRUCK skips goto('Tilt') when already there: each goto re-enters the page, which clears the screen.
+  let onPage = null;
   const FW_STAMP = '2026-12-08a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
   const FW = new URLSearchParams(location.search).get('fw') === 'v1' ? null : 'v2';   // ?fw=v1 falls back to the V1 demo build
   const status = $('#status');
@@ -31,7 +34,7 @@
     try {
       clock = await OverclockDemoTruck.mount($('#clock'), { frame: which, frameWidth: frameWidth(), base: 'dist/', v: FW_STAMP, fw: FW, serial: new URLSearchParams(location.search).has('serial'), dial: false, storage: null, alerts: { storm: false }, settings: Object.assign({ spl_style: splStyle }, boostOn ? BOOST : {}, boostOn && boostLim ? BOOST_LIM : {}), skip: boostOn ? BOOST_SKIP : undefined });
       if (boostOn) clock.goto('Gauges');   // GAUGES updates live; the big BOOST page holds still in the browser demo
-      status.textContent = ''; showHint(); window.__clock = clock; $('#pv-open').hidden = false;   // for testing from the console
+      onPage = null; { const go = clock.goto.bind(clock); clock.goto = pg => { onPage = pg; go(pg); }; for (const k of ['turn', 'press', 'click', 'longPress']) if (clock[k]) { const f = clock[k].bind(clock); clock[k] = (...x) => { onPage = null; return f(...x); }; } } status.textContent = ''; showHint(); window.__clock = clock; $('#pv-open').hidden = false;   // for testing from the console
       $('#fw').textContent = clock.version;
       buildFaults(); markRunning();
     } catch (e) { status.textContent = 'The firmware could not load. ' + (e && e.message ? e.message : ''); console.error(e); }
@@ -174,6 +177,7 @@
   const box = $('#truck3d');
   let pitch = 0, roll = 0, target = { pitch: 0, roll: 0 }, LIMIT = 35;
   let camp = null, tent = { visible: false }, block = { visible: false };   // the camp scene (filled in with WebGL)
+  function toTilt() { if (clock && onPage !== 'Tilt') clock.goto('Tilt'); }
   function setTilt(p, r) { target.pitch = Math.max(-LIMIT, Math.min(LIMIT, p)); target.roll = Math.max(-LIMIT, Math.min(LIMIT, r)); }
   function clearPresets() { $$('.presets .btn').forEach(b => b.setAttribute('aria-pressed', 'false')); }
   if (window.THREE) {
@@ -204,7 +208,7 @@
     }
     buildTruck(currentCase); window.__setTruck = buildTruck;
     let drag = null;
-    box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, p: target.pitch, r: target.roll }; box.classList.add('grabbing'); if (camp) campEnd(); if (clock) clock.goto('Tilt'); e.preventDefault(); });
+    box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, p: target.pitch, r: target.roll }; box.classList.add('grabbing'); if (camp) campEnd(); toTilt(); e.preventDefault(); });
     box.addEventListener('pointermove', e => { if (!drag) return; if (camp) campEnd(); setTilt(drag.p + (drag.y - e.clientY) * 0.25, drag.r + (e.clientX - drag.x) * 0.25); clearPresets(); });
     const drop = () => { drag = null; box.classList.remove('grabbing'); };
     box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
@@ -255,7 +259,7 @@
     if (b.dataset.view === 'Camp') campStart(0); else { campEnd(); setTilt(0, 0); clearPresets(); $('.presets .btn').setAttribute('aria-pressed', 'true'); }
     if (clock) clock.goto(b.dataset.view);
   }));
-  $$('.presets .btn').forEach(b => b.addEventListener('click', () => { const [p, r] = b.dataset.tilt.split(',').map(Number); if (camp) campEnd(); setTilt(p, r); clearPresets(); b.setAttribute('aria-pressed', 'true'); if (clock) clock.goto('Tilt'); }));
+  $$('.presets .btn').forEach(b => b.addEventListener('click', () => { const [p, r] = b.dataset.tilt.split(',').map(Number); if (camp) campEnd(); setTilt(p, r); clearPresets(); b.setAttribute('aria-pressed', 'true'); toTilt(); }));
 
   // ── "See it on your phone": the clock's phone pages (phone_demo/, made-up months of
   // driving) in an iframe. Loaded only when opened. Desktop: a phone over the right-hand
