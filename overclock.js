@@ -33,6 +33,10 @@
  *   clock.update('0.99.200', 1500000);     // an update from the card: UPDATING, the bar, UPDATED, reboot
  *   clock.skip(90000);                    // jump the demo drive ahead 90 s (fast-forward, not a pause)
  *   clock.set('trip_a_m', 77700);         // write a saved value (number, string, byte array or { f32: x }); restart() to apply
+ *   clock.tire(3, 22.5);                  // tire RR true pressure (0 FL, 1 FR, 2 RL, 3 RR); the first call stops the leak script
+ *   clock.tireScript(true);               // give the tires back to the built-in leak script
+ *   clock.park(true);                     // hold the truck parked at idle (0 mph); park(false) lets the drive go on
+ *   clock.air('up', 35);                  // open AIR, set the target, press START; false when moving
  *
  * The dial and the panel both work as the knob: mouse wheel (or a drag around
  * the dial) turns, a tap clicks, a finger kept still holds. A drag never
@@ -195,6 +199,8 @@
       vscroll: Module._oc_vscroll || (() => 0), rot: Module._oc_rot || (() => 0),
       key: Module._oc_key || null, hasKey: Module._oc_has_key ? !!Module._oc_has_key() : false,
       tilt: Module._oc_tilt, restart: Module._oc_restart, update: withStr(Module._oc_update), skip: Module._oc_skip, skipping: Module._oc_skipping,
+      tire: Module._oc_tire, tireScript: Module._oc_tire_script, tireShown: Module._oc_tire_shown, park: Module._oc_park, parked: Module._oc_parked, moving: Module._oc_moving,
+      air: Module._oc_air, airState: Module._oc_air_state, airWheel: Module._oc_air_wheel,
     };
     // Which alerts may pop up: the firmware's defaults, minus the ones the page
     // turns off ({ storm: false }). Applied before boot, over the saved settings.
@@ -326,6 +332,18 @@
       },
       eventRunning() { const n = c.eventRunning(); return n ? c.eventName(n) : null; },
       tilt(pitch, roll) { c.tilt(+pitch || 0, +roll || 0); },   // degrees: pitch + nose up, roll + right side up
+      // AIR THE TIRES demo: the page owns the four tire pressures (0 FL, 1 FR, 2 RL, 3 RR).
+      // The first tire() call stops the built-in leak script. The clock reads the
+      // sensors at the real sensor pace, so the screen lags the true psi.
+      tire(i, psi) { if (c.tire) c.tire(i | 0, +psi || 0); },
+      tireScript(on) { if (c.tireScript) c.tireScript(on ? 1 : 0); },   // true = the built-in leak script again
+      tireShown(i) { return c.tireShown ? c.tireShown(i | 0) : NaN; },  // the psi the clock shows now (NaN = no reading yet)
+      park(on) { if (c.park) c.park(on ? 1 : 0); },                      // true = parked at idle, 0 mph; false = the drive goes on
+      parked() { return !!(c.parked && c.parked()); },
+      moving() { return !!(c.moving && c.moving()); },                  // the truck rolls now (the demo drive stops at lights)
+      air(dir, psi) { return !!(c.air && c.air(dir === 'down' ? 1 : 0, psi | 0)); },   // false when moving or no tire data
+      airState() { return c.airState ? c.airState() : 0; },             // 0 off, 1 AIR UP, 2 AIR DOWN
+      airWheel() { return c.airWheel ? c.airWheel() : -1; },            // the tire AIR follows, -1 none yet
       pause() { c.pause(1); },
       resume() { c.pause(0); },
       // Power: off() stops the firmware and darkens the panel; on() boots it

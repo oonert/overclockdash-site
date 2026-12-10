@@ -170,3 +170,36 @@ body.demo .foot-small { margin-top: 0; }
 
 .demo-games { margin-top: 10px; }
 @media (max-width: 900px) { .stage.compact .demo-games { display: none; } }
+
+/* AIR THE TIRES */
+.tire-rig { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 20px; align-items: center; margin-top: 16px; }
+.tire-top { width: 100%; height: auto; }
+.tire-top .tt-body { fill: #2a2d31; }
+.tire-top .tt-glass { fill: #14171b; }
+.tire-top .tt-front { fill: var(--muted); font-size: 11px; letter-spacing: .14em; text-anchor: middle; }
+.tt-tire { cursor: pointer; outline: none; }
+.tt-tire rect { fill: #111; stroke: #555; stroke-width: 3; }
+.tt-tire text { fill: var(--ink); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.tt-tire.low rect { stroke: var(--amber); } .tt-tire.low text { fill: var(--amber); }
+.tt-tire.flat rect { stroke: #e0462f; } .tt-tire.flat text { fill: #e0462f; }
+.tt-tire.on rect { fill: #1d2a12; stroke: var(--green); stroke-width: 4; }
+.tt-tire:focus-visible rect { stroke: #fff; }
+.tire-gauge { background: #0b0c0e; padding: 16px 18px; }
+.tg-name { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .14em; }
+.tg-num { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.tg-num b { font-size: 64px; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+.tg-num span { color: var(--muted); font-size: 18px; font-weight: 700; }
+.tire-gauge.low .tg-num b { color: var(--amber); } .tire-gauge.flat .tg-num b { color: #e0462f; }
+.tg-bar { position: relative; height: 10px; background: #222; margin-top: 12px; }
+.tg-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); }
+.tire-gauge.low .tg-bar i { background: var(--amber); } .tire-gauge.flat .tg-bar i { background: #e0462f; }
+.tg-bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--amber); }
+.tg-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.tg-clock { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .1em; margin-top: 10px; }
+.tg-clock b { color: var(--ink); letter-spacing: 0; padding: 1px 4px; }
+.tg-clock b.ping { animation: tgping 1.2s ease-out; }
+@keyframes tgping { 0% { background: var(--green); color: #000; } 100% { background: transparent; } }
+.tg-note { color: var(--muted); font-size: 13px; margin-top: 10px; max-width: 36ch; }
+#tire-trouble .btn[aria-pressed="true"], #tire-air .btn.held { background: var(--amber); color: #000; }
+#tire-air .btn { touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (max-width: 560px) { .tire-rig { grid-template-columns: 120px 1fr; gap: 12px; } .tg-num b { font-size: 48px; } }
