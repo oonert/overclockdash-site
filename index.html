@@ -26,6 +26,12 @@
 // These sections moved to the features page: send old links like /#gps there.
 (function () { var moved = ["engine","boost","watch","temps","gps","logs","fuel","work","roadtrip","phone","camp","yours","retro","built","grows","module"]; var h = location.hash.slice(1); if (moved.indexOf(h) >= 0) location.replace('features.html#' + h); })();
 </script>
+<style>
+/* presale strip: live Dec 11 to Jan 4, remove Jan 5 */
+.presale-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 12px 20px; background: #1a1505; border-bottom: 2px solid var(--amber); text-align: center; }
+.presale-strip p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.4; max-width: 60ch; }
+.presale-strip .btn { min-height: 40px; font-size: 15px; padding: 0 16px; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +42,7 @@
         <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav id="site-nav"><a href="features.html">Features</a><a href="demo.html">Demo</a><a href="data.html">Data</a><a href="3d.html">3D</a><a href="faq.html">Questions</a><a class="nav-cta" href="#want">Want one?</a></nav>
   </header>
+  <aside class="presale-strip" aria-label="Presale"><p>Presale invites go out about December 16. First trucks: 3rd gen 4Runner and 1st gen Tacoma. Orders close January 4.</p><a class="btn" href="presale.html">Presale details</a></aside>
 
   <section class="hero" id="top">
     <h1>The clock your Toyota should have come with. <span class="h1-kick">Overclock your dash.</span></h1>
@@ -112,7 +119,7 @@
     <div class="photo-band in trans-shots">
       <figure><img src="pages/trans/trans-big.webp?v=20261209a" width="640" height="480" alt="TRANS TEMP full screen: 176 F" loading="lazy" decoding="async"><figcaption>Full screen reading.</figcaption></figure>
       <figure><img src="pages/trans/trans-towing.webp?v=20261209a" width="640" height="480" alt="The TOWING page: trans 178 F, coolant 192 F, a pull-over line at 230 F, NORMAL" loading="lazy" decoding="async"><figcaption>TOWING: trans and coolant side by side.</figcaption></figure>
-      <figure><img src="pages/trans/trans-overheat.webp?v=20261121a" width="640" height="480" alt="The TRANS OVERHEAT alert at 230 F: Pull over, idle in Park" loading="lazy" decoding="async"><figcaption>Full screen overheat warning.</figcaption></figure>
+      <figure><img src="pages/trans/trans-overheat.webp?v=20261209b" width="640" height="480" alt="The TRANS OVERHEAT alert at 230 F: PULL OVER, IDLE IN PARK" loading="lazy" decoding="async"><figcaption>Full screen overheat warning.</figcaption></figure>
     </div>
     <ul class="feat in">
       <li><b>1999 and newer automatics.</b> Trans temp comes straight from the truck's computer through the Bluetooth OBD2 dongle. Nothing to add.</li>
