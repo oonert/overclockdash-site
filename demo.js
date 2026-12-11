@@ -10,7 +10,7 @@
   // Which page the page last sent the clock to. Null once the knob is used, since it can change pages.
   // TIP THE TRUCK skips goto('Tilt') when already there: each goto re-enters the page, which clears the screen.
   let onPage = null;
-  const FW_STAMP = '2026-12-10a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
+  const FW_STAMP = '2026-12-11a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
   const FW = new URLSearchParams(location.search).get('fw') === 'v1' ? null : 'v2';   // ?fw=v1 falls back to the V1 demo build
   const status = $('#status');
   function frameWidth() { return phone() ? Math.round((window.innerWidth - 24) * 0.68) : Math.min(560, Math.round(window.innerWidth * 0.42)); }
@@ -133,7 +133,7 @@
   // (channel ids, gauge_channel.h: 1 SPEED, 2 RPM, 3 COOLANT, 5 VOLTS, 21 OIL PSI).
   const PANES = { overheat: [3, 2, 1, 5], lowoil: [21, 2, 3, 5], loselink: [1, 2, 3, 5] }, PANES_DEFAULT = [1, 2, 3, 5];
   const SHOW = { overheat: ['Gauges', 'Watch COOLANT climb'], nocharge: ['Voltage', 'Watch the volts sag'], overvolt: ['Voltage', 'Watch the volts creep up'],
-                 lowoil: ['Gauges', 'Watch OIL PRESSURE fall'], towing: ['Gauges', 'Watch TRANS TEMP climb on the grade'], loselink: ['Gauges', 'Watch the engine readings drop out'],
+                 lowoil: ['Gauges', 'Watch OIL PRESSURE fall'], towing: ['Towing', 'Watch TRANS TEMP climb on the grade'], loselink: ['Gauges', 'Watch the engine readings drop out'],
                  fridgewarm: ['Temp', 'Watch FRIDGE warm up'], fridgecold: ['Temp', 'Watch FRIDGE drop'], freezerthaw: ['Temp', 'Watch FREEZER warm up'] };
   const JUMP = { overheat: 10000, nocharge: 10000, overvolt: 10000, lowoil: 10000, fridgewarm: 10000, fridgecold: 10000, freezerthaw: 10000, towing: 100000 };
   const TAKEOVER = ev => ['overheat', 'nocharge', 'overvolt', 'lowoil', 'towing', 'fridgewarm', 'fridgecold', 'freezerthaw'].includes(ev);
@@ -143,7 +143,6 @@
     // The demo truck runs without a freezer probe; the freezer button adds one so TEMP shows it.
     if (clock.freezer && (ev === 'freezerthaw' || ev === 'fridgewarm' || ev === 'fridgecold')) clock.freezer(ev === 'freezerthaw');
     if (s) clock.goto(s[0]);
-    if (ev === 'towing' && clock.gauges) { clock.gauges(20, 3, 2, 5); clock.goto('Gauges'); setTimeout(() => clock.click(), 300); }   // the big TRANS TEMP page follows the climb
     setTimeout(() => { clock.event(ev); markRunning(); }, s ? 700 : 0);
     // A demo, not a sim: after a moment of the climb, jump ahead so the warning comes in seconds.
     if (JUMP[ev] && clock.skip) setTimeout(() => { if (clock && clock.eventRunning() === ev) clock.skip(JUMP[ev]); }, 2200);
