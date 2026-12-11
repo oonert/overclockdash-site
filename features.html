@@ -92,24 +92,24 @@
   <section class="page" id="engine">
     <div class="head in"><h2>FULL ENGINE DIAGNOSTICS</h2></div>
     <div class="lead-row">
-      <p class="sub">Checks for codes on every drive. Shows active and pending codes as they appear, and saves freeze-frame data for every one.</p>
+      <p class="sub">It checks for codes on every drive. It shows active and pending codes as they appear, and it saves freeze-frame data for each one.</p>
       <video data-play class="lead-shot" src="video/codes.mp4" poster="video/codes-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="Three codes set, one opened to what it means and what to check, then the codes cleared"></video>
     </div>
     <ul class="feat in">
-      <li><b>Every code in plain words.</b> OVERCLOCK tells you where to start and how serious it is.</li>
-      <li><b>Enhanced freeze frame*.</b> Your truck saves one freeze frame. Most code readers show only that one. OVERCLOCK saves its own for every code, and keeps every second of the drive around it.</li>
-      <li><b>Live engine gauges.</b> Transmission temp comes from the engine computer on 1999 and newer automatics, or from an optional sender on older trucks.</li>
-      <li><b>Oil pressure, fuel pressure or boost,</b> shown live and logged, with an optional sensor. <a href="#boost">More about boost.</a></li>
-      <li><b>Smog check and code clearing.</b> See if the truck is ready for its emissions test, and clear codes when you choose to.</li>
-      <li><b>Known codes.</b> Living with a gas cap code? Mark it KNOWN and OVERCLOCK stops nagging: it stays on the list, comes back as one quiet line, and is never cleared for you. The truck's own check engine light still works as normal. Serious codes can never be marked.</li>
+      <li><b>It names every code in plain words.</b> It tells you how serious it is and where to start.</li>
+      <li><b>It saves an enhanced freeze frame* for every code.</b> Your truck saves only one freeze frame, and most code readers show only that one. OVERCLOCK saves its own for every code, with every second of the drive around it.</li>
+      <li><b>It shows live engine gauges.</b> Transmission temp comes from the engine computer on 1999 and newer automatics. Older trucks need an optional sender.</li>
+      <li><b>Add an optional sensor for oil pressure, fuel pressure or boost.</b> The clock shows it live and logs it. <a href="#boost">More about boost.</a></li>
+      <li><b>It tells you if the truck is ready for a smog check.</b> You can also clear codes when you choose to.</li>
+      <li><b>You can mark a code you live with as KNOWN.</b> Living with a gas cap code? Mark it, and OVERCLOCK stops nagging you. The code stays on the list and comes back as one quiet line. The clock never clears it for you, and the truck's own check engine light still works. You can never mark a serious code.</li>
     </ul>
     <div class="row-wrap">
       <div class="row rt-row" id="known-row" role="group" aria-label="Known code screens" tabindex="0">
-        <div class="moment"><h3>Mark as known</h3><p>One turn of the knob.</p><img src="pages/known/mark.png?v=20261209a" width="320" height="240" alt="P0171 FUEL MIX TOO LEAN with MARK AS KNOWN lit" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Explained once</h3><p>Before the first one.</p><img src="pages/known/info.png?v=20261209a" width="320" height="240" alt="KNOWN CODES explanation with NO and YES" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Still on the list</h3><p>Just quieter.</p><img src="pages/known/list_known.png?v=20261209a" width="320" height="240" alt="CODES list with P0171 marked KNOWN" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>When it comes back</h3><p>One quiet line.</p><img src="pages/known/notice.png?v=20261209a" width="320" height="240" alt="KNOWN: P0171 IS BACK" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Never for serious ones</h3><p>No option to hide it.</p><img src="pages/known/never.png?v=20261209a" width="320" height="240" alt="P0115 COOLANT SENSOR, STOP SOON, always shown" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Mark as known</h3><p>It takes one turn of the knob.</p><img src="pages/known/mark.png?v=20261209a" width="320" height="240" alt="P0171 FUEL MIX TOO LEAN with MARK AS KNOWN lit" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Explained once</h3><p>The clock explains it before your first one.</p><img src="pages/known/info.png?v=20261209a" width="320" height="240" alt="KNOWN CODES explanation with NO and YES" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Still on the list</h3><p>The code stays on the list. It stops nagging you.</p><img src="pages/known/list_known.png?v=20261209a" width="320" height="240" alt="CODES list with P0171 marked KNOWN" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>When it comes back</h3><p>You get one quiet line, not a full-screen warning.</p><img src="pages/known/notice.png?v=20261209a" width="320" height="240" alt="KNOWN: P0171 IS BACK" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Never for serious ones</h3><p>You can't hide a serious code.</p><img src="pages/known/never.png?v=20261209a" width="320" height="240" alt="P0115 COOLANT SENSOR, STOP SOON, always shown" loading="lazy" decoding="async"></div>
       </div>
     </div>
     <p class="sub small">Live engine data and trouble codes require the Bluetooth OBD2 dongle and a 1996 or newer truck. *OVERCLOCK builds the enhanced freeze frame from its own recording, within about 20 seconds of the code.</p>
@@ -122,23 +122,23 @@
       <img class="rt-clock" src="pages/boost/boost-bezel.jpg?v=20261209b" width="1200" height="938" alt="The BOOST page: 12 psi, peak 12 psi, 12 inHg at idle" loading="lazy" decoding="async">
     </div>
     <ul class="feat in">
-      <li><b>Psi of boost, inHg of vacuum.</b> OVERCLOCK reads the same as a mechanical boost gauge.</li>
-      <li><b>Where you want it.</b> Show boost on the GAUGES page or in a corner of the clock. Or give it a page of its own, with peak boost and vacuum at idle.</li>
-      <li><b>Over-boost warning.</b> You set your own boost limit, and the clock warns you when you go over it.</li>
-      <li><b>Logged with every drive.</b> Look back at your boost on any drive.</li>
-      <li><b>Two sensors today.</b> OVERCLOCK works with the AEM 30-2130-50 (3.5 bar) or a GM 3-bar MAP sensor (part 12223861). Boost uses the same port as oil or fuel pressure, so it takes that spot. <a href="senders.html">Sender support</a></li>
-      <li><b>Try it.</b> <a href="demo.html?boost">See boost in the live demo.</a></li>
+      <li><b>It reads psi of boost and inHg of vacuum.</b> It reads the same as a mechanical boost gauge.</li>
+      <li><b>You choose where boost shows.</b> Put it on the GAUGES page or in a corner of the clock. Or give it a page of its own, with peak boost and vacuum at idle.</li>
+      <li><b>You set your own boost limit.</b> The clock warns you when you go over it.</li>
+      <li><b>It logs boost with every drive.</b> You can look back at your boost on any drive.</li>
+      <li><b>It works with two sensors today.</b> Use the AEM 30-2130-50 (3.5 bar) or a GM 3-bar MAP sensor (part 12223861). Boost uses the same port as oil or fuel pressure, so it takes that spot. <a href="senders.html">Sender support</a></li>
+      <li><b>Try it yourself.</b> <a href="demo.html?boost">See boost in the live demo.</a></li>
     </ul>
     <div class="row-wrap">
       <div class="row rt-row" id="boost-row" role="group" aria-label="Boost screens" tabindex="0">
-        <div class="moment"><h3>Vacuum</h3><p>Off the throttle.</p><img src="pages/boost/boost-page-vacuum.png?v=20261209b" width="320" height="240" alt="The BOOST page in vacuum: 14 inHg" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Gauges</h3><p>Boost in any pane.</p><img src="pages/boost/gauges-boost.png?v=20261209a" width="320" height="240" alt="GAUGES with BOOST PSI 11" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Clock page</h3><p>Boost in a corner.</p><img src="pages/boost/clock-boost.png?v=20261209a" width="320" height="240" alt="The clock page with PSI 12 in a corner" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Setup</h3><p>Pick BOOST, then the sensor.</p><img src="pages/boost/setup-1-pick-boost.png?v=20261209a" width="320" height="240" alt="SENDERS: PRESSURE set to BOOST, sensor AEM" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Asked once</h3><p>Warning or no warning.</p><img src="pages/boost/setup-2-question.png?v=20261209a" width="320" height="240" alt="SET AN OVER-BOOST WARNING? No or Yes" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Your limit</h3><p>No default. You pick it.</p><img src="pages/boost/setup-3-limit.png?v=20261209a" width="320" height="240" alt="BOOST alert on, limit 15 psi" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Over the limit</h3><p>Full screen.</p><img src="pages/boost/overboost-warning.png?v=20261209a" width="320" height="240" alt="OVERBOOST 12 PSI, back off the throttle" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Metric</h3><p>Bar, negative in vacuum.</p><img src="pages/boost/boost-page-metric.png?v=20261209b" width="320" height="240" alt="The BOOST page in metric: 0.8 bar" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Vacuum</h3><p>Off the throttle, it reads vacuum.</p><img src="pages/boost/boost-page-vacuum.png?v=20261209b" width="320" height="240" alt="The BOOST page in vacuum: 14 inHg" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Gauges</h3><p>Put boost in any pane.</p><img src="pages/boost/gauges-boost.png?v=20261209a" width="320" height="240" alt="GAUGES with BOOST PSI 11" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Clock page</h3><p>Put boost in a corner of the clock.</p><img src="pages/boost/clock-boost.png?v=20261209a" width="320" height="240" alt="The clock page with PSI 12 in a corner" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Setup</h3><p>Pick BOOST, then pick your sensor.</p><img src="pages/boost/setup-1-pick-boost.png?v=20261209a" width="320" height="240" alt="SENDERS: PRESSURE set to BOOST, sensor AEM" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Asked once</h3><p>It asks if you want an over-boost warning.</p><img src="pages/boost/setup-2-question.png?v=20261209a" width="320" height="240" alt="SET AN OVER-BOOST WARNING? No or Yes" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Your limit</h3><p>There's no default. You pick the limit.</p><img src="pages/boost/setup-3-limit.png?v=20261209a" width="320" height="240" alt="BOOST alert on, limit 15 psi" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Over the limit</h3><p>The warning takes the whole screen.</p><img src="pages/boost/overboost-warning.png?v=20261209a" width="320" height="240" alt="OVERBOOST 12 PSI, back off the throttle" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Metric</h3><p>It reads in bar, below zero in vacuum.</p><img src="pages/boost/boost-page-metric.png?v=20261209b" width="320" height="240" alt="The BOOST page in metric: 0.8 bar" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
@@ -146,90 +146,90 @@
   <section class="page" id="watch">
     <div class="head in"><h2>ALERTS</h2></div>
     <div class="lead-row">
-      <p class="sub">Watches the whole time and takes over the screen for serious issues like high coolant or transmission temperature.</p>
+      <p class="sub">It watches the whole time. A serious problem, like high coolant or trans temp, takes over the screen.</p>
       <video data-play class="lead-shot" src="video/takeovers.mp4?v=2" poster="video/takeovers-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The gauges page, then a code alert, an overheat alert and a fridge warning taking the screen"></video>
     </div>
     <ul class="feat in">
-      <li><b>Over-voltage.</b> Warns you if the voltage regulator fails.</li>
-      <li><b>Not charging.</b> You'll know if the alternator stops charging.</li>
-      <li><b>Serious engine codes.</b> Critical codes take over the full screen.</li>
-      <li><b>Low oil pressure.</b> With the optional sender, OVERCLOCK tells you to stop the engine.</li>
-      <li><b>Over-boost.</b> With a boost sensor, OVERCLOCK warns you when you go over the limit you set.</li>
-      <li><b>Notices gradual problems</b> that would otherwise only show up after something fails.</li>
-      <li><b>Fridge and freezer.</b> Set your own temperature limits and get a warning when they're crossed.</li>
-      <li><b>Towing.</b> OVERCLOCK watches transmission and coolant temps and warns you when they climb.</li>
+      <li><b>It warns you if the voltage regulator fails</b> and the voltage goes too high.</li>
+      <li><b>It tells you if the alternator stops charging.</b></li>
+      <li><b>A serious engine code takes over the full screen.</b></li>
+      <li><b>It tells you to stop the engine on low oil pressure.</b> This needs the optional oil pressure sender.</li>
+      <li><b>It warns you when you go over your boost limit.</b> This needs a boost sensor.</li>
+      <li><b>It notices slow problems</b> that would otherwise only show up after something fails.</li>
+      <li><b>You set the fridge and freezer limits.</b> The clock warns you when a limit is crossed.</li>
+      <li><b>It watches trans and coolant temps when you tow.</b> It warns you when they climb.</li>
     </ul>
   </section>
 
   <section class="page" id="temps">
     <div class="head in"><h2>TEMPERATURE SENSORS</h2></div>
     <div class="lead-row">
-      <p class="sub">Up to four wired probes and four wireless sensors, each with a name (fridge, outside, etc.). The temperature page only shows the ones you have.</p>
+      <p class="sub">Use up to four wired probes and four wireless sensors, and give each one a name, like fridge or outside. The temperature page shows only the ones you have.</p>
       <video data-play class="lead-shot" src="video/temps.mp4" poster="video/temps-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The TEMP page laying itself out for one, two, three and four probes, then the last 24 hours of every probe as charts"></video>
     </div>
     <ul class="feat in">
-      <li><b>New: wireless sensors.</b> Works with RuuviTag Pro 2in1 and 3in1 sensors. Nothing to wire through the cab and no phone app. Add and name them with the knob. Sold separately by Ruuvi. <a href="senders.html#wireless">See how</a>.</li>
-      <li><b>Logged while you're parked.</b> OVERCLOCK wakes on a schedule and records every wireless sensor. Come back and see how the fridge did.</li>
-      <li><b>Fridge and freezer alerts.</b> You choose the temperature limits.</li>
-      <li><b>Trans temp.</b> There's a dedicated input for a transmission temp sender.</li>
-      <li><b>Logged with everything else.</b> Each probe and sensor keeps a 24-hour history too.</li>
-      <li><b>Simple to add.</b> All four probes share one screw terminal. Adding one is a few more wires.</li>
-      <li><b>Which probes and senders?</b> <a href="senders.html">See the ones it supports today.</a></li>
-      <li><b>Coming next.</b> Humidity and dew point from a 3in1 sensor.</li>
+      <li><b>New: it reads RuuviTag Pro wireless sensors.</b> It works with the 2in1 and 3in1 models. You wire nothing through the cab and need no phone app. Add and name them with the knob. Ruuvi sells the sensors. <a href="senders.html#wireless">See how</a>.</li>
+      <li><b>It logs while you're parked.</b> The clock wakes on a schedule and records every wireless sensor. Come back and see how the fridge did.</li>
+      <li><b>It warns you about the fridge and freezer.</b> You choose the temperature limits.</li>
+      <li><b>It has an input for a transmission temp sender.</b></li>
+      <li><b>It logs every probe and sensor with the rest of your data.</b> Each one also keeps a 24-hour history.</li>
+      <li><b>Probes are simple to add.</b> All four share one screw terminal, so one more probe is a few more wires.</li>
+      <li><b>Not sure which probes and senders to buy?</b> <a href="senders.html">See the ones it supports today.</a></li>
+      <li><b>Next, it will read humidity and dew point</b> from a 3in1 sensor.</li>
     </ul>
   </section>
 
   <section class="page" id="tires">
     <div class="head in"><h2>TIRE PRESSURE</h2></div>
-    <p class="sub">TPMS for trucks that never had it. The clock reads in-tire sensors and shows every tire.</p>
+    <p class="sub">These trucks never had tire pressure monitoring. Now the clock reads sensors inside your tires and shows every tire.</p>
     <ul class="feat in">
-      <li><b>No new screen, no phone.</b> Tire pressure shows on the clock, not on a dash screen or a phone.</li>
-      <li><b>In-tire sensors.</b> They sit on the valve stem inside the tire, so there's no cap on the outside to steal, leak or knock off on the trail.</li>
-      <li><b>One device for everything.</b> Tires sit alongside the engine gauges, battery, solar and the rest.</li>
-      <li><b>Matches a good tire gauge,</b> within about 0.3 PSI in testing. <a href="compare.html#tpms">How it compares to tire pressure kits</a>.</li>
-      <li><b>Leaks show up fast.</b> When the pressure changes, the sensor reports on its own, usually within about a minute.</li>
+      <li><b>You need no new screen and no phone.</b> Tire pressure shows on the clock.</li>
+      <li><b>The sensors go inside the tire.</b> They sit on the valve stem, so there's no cap on the outside to steal, leak or knock off on the trail.</li>
+      <li><b>It's one device for everything.</b> Your tires sit next to the engine gauges, battery, solar and the rest.</li>
+      <li><b>It matches a good tire gauge</b> to within about 0.3 PSI in testing. <a href="compare.html#tpms">How it compares to tire pressure kits</a>.</li>
+      <li><b>You see a leak fast.</b> When the pressure changes, the sensor reports on its own, usually within about a minute.</li>
       <li><b>Tire temperature depends on the sensor.</b> Some sensors send it and some do not. OVERCLOCK always shows the pressure. If your sensor sends a temperature, it shows that too, usually in the first few minutes of a drive. <a href="#tire-temp">More about tire temperature</a>.</li>
     </ul>
     <div class="photo-band in trans-shots">
       <figure><img src="pages/tires/real-tires-app.webp" width="1200" height="900" alt="The TIRES app in a 4Runner, STREET mode: three tires at 34 to 36 PSI, the rear right at 23 in amber, REAR RIGHT LOW" loading="lazy" decoding="async"><figcaption>The TIRES app: APPS, then TRUCK, then TIRES.</figcaption></figure>
-      <figure><img src="pages/tires/real-clock-tires.webp" width="1200" height="900" alt="The clock TIRES page at night: the time in green, a tire in each corner, the rear right in amber at 23 PSI" loading="lazy" decoding="async"><figcaption>The clock TIRES page. Turn it on with the clock's other pages.</figcaption></figure>
+      <figure><img src="pages/tires/real-clock-tires.webp" width="1200" height="900" alt="The clock TIRES page at night: the time in green, a tire in each corner, the rear right in amber at 23 PSI" loading="lazy" decoding="async"><figcaption>The TIRES page on the clock. Turn it on with the clock's other pages.</figcaption></figure>
     </div>
   </section>
 
   <section class="page" id="tire-warnings">
     <div class="head in"><h2>LOW TIRE AND LOSING AIR</h2></div>
-    <p class="sub">The warning fills the whole screen, big enough to read from the driver's seat.</p>
+    <p class="sub">The warning fills the whole screen, so you can read it from the driver's seat.</p>
     <div class="photo-band in trans-shots">
       <figure><img src="pages/tires/losing-air.gif?v=20261209b" width="640" height="480" alt="LOSING AIR in red: FRONT LEFT, 19 PSI, down 17 in 2 minutes, the front left tire pulsing" loading="lazy" decoding="async"><figcaption>LOSING AIR: down 4 PSI or more within 5 minutes while moving.</figcaption></figure>
       <figure><img src="pages/tires/low-tire.gif?v=20261209a" width="640" height="480" alt="LOW TIRE in amber: REAR RIGHT, 25 PSI, warns under 26, the rear right tire pulsing" loading="lazy" decoding="async"><figcaption>LOW TIRE: under your low line.</figcaption></figure>
     </div>
     <ul class="feat in">
-      <li><b>Catches a puncture early.</b> LOSING AIR goes off before the tire is actually low.</li>
-      <li><b>Which tire, in words,</b> with the pressure big and one line on why.</li>
-      <li><b>Click to dismiss.</b> That tire stays quiet until it recovers. The others still warn.</li>
-      <li><b>Two tires in trouble?</b> Losing air comes first, then the lowest tire.</li>
-      <li><b>Airing down won't set it off.</b> Losing air only counts while you're moving.</li>
-      <li><b>High pressure</b> shows amber on the TIRES page without taking over the screen.</li>
+      <li><b>It catches a puncture early.</b> LOSING AIR goes off before the tire is low.</li>
+      <li><b>It names the tire in words.</b> The pressure shows big, with one line on why.</li>
+      <li><b>Click to dismiss it.</b> That tire stays quiet until it recovers. The other tires still warn.</li>
+      <li><b>If two tires are in trouble,</b> LOSING AIR comes first, then the lowest tire.</li>
+      <li><b>Airing down won't set it off.</b> LOSING AIR only counts while you're moving.</li>
+      <li><b>High pressure shows amber</b> on the TIRES page. It doesn't take over the screen.</li>
     </ul>
   </section>
 
   <section class="page" id="trail">
     <div class="head in"><h2>STREET AND TRAIL</h2></div>
     <ul class="feat in">
-      <li><b>STREET.</b> Warns when a tire drops under 26 PSI.</li>
-      <li><b>TRAIL.</b> For airing down: warns under 12 PSI. Switch with the knob on the TIRES page, and it goes back to STREET by itself once you air up.</li>
+      <li><b>STREET warns when a tire drops under 26 PSI.</b></li>
+      <li><b>TRAIL is for airing down. It warns under 12 PSI.</b> Switch with the knob on the TIRES page. It goes back to STREET by itself once you air up.</li>
     </ul>
   </section>
 
   <section class="page" id="air">
     <div class="head in"><h2>AIR UP AND AIR DOWN</h2></div>
     <ul class="feat in">
-      <li><b>Set a target, then START.</b> On the TIRES page, click and pick AIR. Set FILL TO or DOWN TO, park, and press START. Then work your way around the truck.</li>
-      <li><b>Read it from the valve.</b> The tire you're working on shows big. It says DONE at your target, or OVER or UNDER if you go past.</li>
+      <li><b>Set a target, then press START.</b> On the TIRES page, click and pick AIR. Set FILL TO or DOWN TO, park, and press START. Then work your way around the truck.</li>
+      <li><b>Read it from the valve.</b> The tire you're working on shows big. The clock says DONE at your target, or OVER or UNDER if you go past.</li>
     </ul>
     <div class="photo-band in trans-shots">
-      <figure><img src="pages/tires/air-up.png" width="320" height="240" alt="AIR UP: FRONT LEFT, 36 in green, DONE" loading="lazy" decoding="async"><figcaption>AIR UP, done.</figcaption></figure>
-      <figure><img src="pages/tires/air-down.png" width="320" height="240" alt="AIR DOWN: FRONT LEFT, 36 in red, AIR DOWN TO 18" loading="lazy" decoding="async"><figcaption>AIR DOWN to 18.</figcaption></figure>
+      <figure><img src="pages/tires/air-up.png" width="320" height="240" alt="AIR UP: FRONT LEFT, 36 in green, DONE" loading="lazy" decoding="async"><figcaption>AIR UP says DONE at your target.</figcaption></figure>
+      <figure><img src="pages/tires/air-down.png" width="320" height="240" alt="AIR DOWN: FRONT LEFT, 36 in red, AIR DOWN TO 18" loading="lazy" decoding="async"><figcaption>AIR DOWN, airing down to 18 for the trail.</figcaption></figure>
     </div>
   </section>
 
@@ -237,29 +237,29 @@
     <div class="head in"><h2>TIRE SENSORS</h2></div>
     <p class="sub">OVERCLOCK reads Tesla's Bluetooth tire sensors, the type used on 2021 and newer Model 3, Model Y, Model S and Model X. No other tire sensors work.</p>
     <ul class="feat in">
-      <li><b>Part numbers to match</b> on the listing or the sensor label: 1490701-01-C, 1490701-01-B, 1490701-00-B, 1472547.</li>
+      <li><b>Match these part numbers</b> on the listing or the sensor label: 1490701-01-C, 1490701-01-B, 1490701-00-B, 1472547.</li>
       <li id="tire-temp"><b>Not every sensor sends tire temperature.</b> The Tesla car shows tire pressure only, so many sensors are made without a real temperature. Copies sell under the same part numbers with nearly the same photos. The label does not tell you which kind you have.</li>
       <li><b>Pressure always works.</b> The low tire and losing air warnings work with every sensor. If yours sends no temperature, the sensor page in SETTINGS says TEMPERATURE: NOT SENT BY THIS SENSOR. Your sensor is not broken.</li>
-      <li><b>Not the older Tesla sensors.</b> 2020 and earlier use 315 or 433 MHz radio, not Bluetooth. If the listing says 433 MHz or 315 MHz, it's the wrong one.</li>
-      <li><b>Buy four.</b> Get five if you want the spare shown.</li>
-      <li><b>Any standard wheel</b> with a normal valve hole. A tire shop breaks the bead, swaps in the sensor and balances the wheel. The install usually runs $60 to $80 for all four, not counting the sensors.</li>
+      <li><b>The older Tesla sensors don't work.</b> Sensors from 2020 and earlier use 315 or 433 MHz radio, not Bluetooth. If the listing says 433 MHz or 315 MHz, it's the wrong one.</li>
+      <li><b>Buy four.</b> Get five if you want the spare to show.</li>
+      <li><b>Any standard wheel with a normal valve hole works.</b> A tire shop breaks the bead, swaps in the sensor and balances the wheel. The install usually costs $60 to $80 for all four, not counting the sensors.</li>
     </ul>
     <div class="photo-band in trans-shots">
-      <figure><img src="pages/tires/sensors-box.webp" width="1200" height="900" alt="A box of four Tesla Bluetooth tire sensors, model 1472547" loading="lazy" decoding="async"><figcaption>A set of four.</figcaption></figure>
+      <figure><img src="pages/tires/sensors-box.webp" width="1200" height="900" alt="A box of four Tesla Bluetooth tire sensors, model 1472547" loading="lazy" decoding="async"><figcaption>Sensors come in a set of four.</figcaption></figure>
       <figure><img src="pages/tires/sensor-label.webp" width="1200" height="900" alt="A Tesla tire sensor in hand, label showing Model 1472547 and 1490701-01-C" loading="lazy" decoding="async"><figcaption>Check the label: 1490701-01-C, model 1472547.</figcaption></figure>
-      <figure><img src="pages/tires/sensor-on-rim.webp" width="1200" height="900" alt="A tire sensor on the valve inside the rim, on a tire machine before the tire goes back on" loading="lazy" decoding="async"><figcaption>Going in at the tire shop.</figcaption></figure>
+      <figure><img src="pages/tires/sensor-on-rim.webp" width="1200" height="900" alt="A tire sensor on the valve inside the rim, on a tire machine before the tire goes back on" loading="lazy" decoding="async"><figcaption>A tire shop puts them in.</figcaption></figure>
     </div>
     <p class="sub">SET UP TIRES teaches the clock which sensor is on which wheel. Do it once after the sensors are in.</p>
     <div class="photo-band in band-tight" style="grid-template-columns: 1fr">
       <video data-play src="video/tire-setup.mp4" poster="video/tire-setup-poster.jpg" muted loop playsinline preload="none" width="1200" height="680" style="width:100%;height:auto;display:block" aria-label="SET UP TIRES from start to finish: drive to find four sensors, park, then each wheel glows red until air is let out and turns green with SAVED"></video>
     </div>
     <ol class="install-steps in">
-      <li><b>Start it.</b> SETTINGS, then SENSORS, then TPMS, then SENSORS, then SET UP TIRES.</li>
+      <li><b>Start it.</b> Go to SETTINGS, then SENSORS, then TPMS, then SENSORS, then SET UP TIRES.</li>
       <li><b>Drive over 15 MPH.</b> The clock counts the sensors as it finds them, up to four.</li>
       <li><b>Park.</b> A short countdown lets the sensors settle.</li>
       <li><b>Let a little air out of the tire it names.</b> The edge of the screen glows red while it waits, bright enough to see from the tire.</li>
       <li><b>Look for green.</b> The edge turns green with a big SAVED, then it names the next wheel.</li>
-      <li><b>Spare, if you want it,</b> then air the tires back up. Hold the knob to stop at any step; wheels already saved stay saved.</li>
+      <li><b>Do the spare if you want it.</b> Then air the tires back up. Hold the knob to stop at any step. Wheels already saved stay saved.</li>
     </ol>
   </section>
 
@@ -269,33 +269,33 @@
   <section class="page" id="gps">
     <div class="head in"><h2>INTEGRATED GPS</h2></div>
     <div class="lead-row">
-      <p class="sub">Built-in GPS. Sets the clock and time zone automatically. No phone or subscription needed.</p>
+      <p class="sub">It has its own GPS. It sets the clock and time zone by itself, with no phone and no subscription.</p>
       <video data-play class="lead-shot" src="video/gps.mp4" poster="video/gps-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The SPEED page live, the ALTITUDE page climbing, the WELCOME TO OREGON sign taking the screen, then WELCOME HOME"></video>
     </div>
     <ul class="feat in">
-      <li><b>GPS ground speed.</b> OVERCLOCK stays accurate no matter what size tires you run.</li>
-      <li><b>Compares GPS distance against the engine data</b> so its mileage stays accurate.</li>
-      <li><b>Altitude, climb and grade.</b> The barometer and GPS work together, and it keeps a total of your climb and descent.</li>
-      <li><b>Auto dimming.</b> The screen dims with your headlights, or at local sunset and sunrise.</li>
-      <li><b>Fuel stop detection.</b> After you fill up, OVERCLOCK asks you to log the fill.</li>
-      <li><b>Border crossing alerts.</b> GPS tells you when you cross into a new state.</li>
-      <li><b>Places and home.</b> Save places you go often and get a summary of each trip.</li>
+      <li><b>It uses GPS for your speed.</b> So it stays accurate on any size tires.</li>
+      <li><b>It checks its miles against GPS</b> so the mileage stays accurate.</li>
+      <li><b>It shows altitude, climb and grade.</b> The barometer and GPS work together, and it keeps a total of your climb and descent.</li>
+      <li><b>The screen dims by itself.</b> It dims with your headlights, or at local sunset and sunrise.</li>
+      <li><b>It knows when you stop for fuel.</b> After you fill up, it asks you to log the fill.</li>
+      <li><b>It tells you when you cross into a new state.</b></li>
+      <li><b>Save the places you go often.</b> You get a summary of each trip.</li>
     </ul>
   </section>
 
   <section class="page" id="logs">
     <div class="head in"><h2>DRIVE LOGS</h2></div>
     <div class="lead-row">
-      <p class="sub">Logs more than 70 readings every second of every drive, plus every alert. It's all on the SD card in the dash.</p>
+      <p class="sub">It logs more than 70 readings every second of every drive, plus every alert. It all goes on the SD card in the dash.</p>
       <video data-play class="lead-shot" src="video/health.mp4" poster="video/health-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The HEALTH page: the list, each graph, and the two rising items opened to their verdict and what to check"></video>
     </div>
     <ul class="feat in">
-      <li><b>Every start, every code, every tank.</b> OVERCLOCK checks the battery before each start and watches the dip while cranking. It saves every code with its freeze frame. It tracks real gallons against real miles.</li>
-      <li><b>Wakes on a schedule while the truck is parked and keeps logging.</b> It draws very little power and shuts off if the battery gets low.</li>
-      <li><b>Room for decades.</b> An 8 GB card holds about 20 years of driving at 1,500 miles a month, and it takes cards up to 32 GB.</li>
-      <li><b>Spreadsheet-ready logs.</b> Open them in any spreadsheet and graph anything against anything.</li>
-      <li><b>Your drives on a map.</b> Export any drive as KML or GPX for Google Earth or any map app.</li>
-      <li><b>Privacy first.</b> One switch turns off location logging.</li>
+      <li><b>It records every start, every code and every tank.</b> It checks the battery before each start and watches the dip while cranking. It saves every code with its freeze frame. It tracks real gallons against real miles.</li>
+      <li><b>It wakes on a schedule while parked and keeps logging.</b> It draws very little power, and it shuts off if the battery gets low.</li>
+      <li><b>The card holds decades.</b> An 8 GB card holds about 20 years of driving at 1,500 miles a month. It takes cards up to 32 GB.</li>
+      <li><b>The logs open in any spreadsheet.</b> Graph anything against anything.</li>
+      <li><b>Put your drives on a map.</b> Export any drive as KML or GPX for Google Earth or any map app.</li>
+      <li><b>You control location logging.</b> One switch turns it off.</li>
     </ul>
     <div class="data-strip in">
       <p class="data-strip-lab">From real OVERCLOCK logs</p>
@@ -312,13 +312,13 @@
   <section class="page" id="fuel">
     <div class="head in"><h2>FUEL TRACKING</h2></div>
     <div class="lead-row">
-      <p class="sub">Calculates MPG from the engine data and gets more accurate every time you log a fill-up.</p>
+      <p class="sub">It works out MPG from the engine data, and it gets more accurate every time you log a fill-up.</p>
       <video data-play class="lead-shot" src="video/fuel.mp4" poster="video/fuel-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The FUEL page, logging a fill: gallons, price, the engine's own check, save; then the clock with range, live mpg, average mpg and heading"></video>
     </div>
     <ul class="feat in">
-      <li><b>This tank, last tank, range.</b> See your mpg tank by tank and how far you can go on what's left.</li>
-      <li><b>Fuel station memory.</b> OVERCLOCK learns where you fill up and reminds you to log the fill.</li>
-      <li><b>Cost over time.</b> OVERCLOCK saves each fill-up with the date, miles, gallons and price. See your cost per month, per trip or per mile.</li>
+      <li><b>It shows this tank, the last tank and your range.</b> See your mpg tank by tank and how far you can go on what's left.</li>
+      <li><b>It learns where you fill up.</b> It reminds you to log the fill.</li>
+      <li><b>It tracks your fuel cost over time.</b> It saves each fill-up with the date, miles, gallons and price. See your cost per month, per trip or per mile.</li>
     </ul>
   </section>
 
@@ -331,11 +331,11 @@
     </div>
     <ul class="feat in">
       <li><b>Mark each drive work or personal.</b> It takes one tap on your phone, and you can add a note about where you went and why.</li>
-      <li><b>The details are already recorded.</b> OVERCLOCK saves the date, the start and end time, the odometer at both ends and the miles for every drive.</li>
-      <li><b>Totals by month and by year.</b> You can see your work miles, your personal miles and the drives you haven't marked yet.</li>
-      <li><b>One file at tax time.</b> Download the year's work drives as a spreadsheet you can hand to your accountant.</li>
-      <li><b>Fuel costs in the same place.</b> OVERCLOCK saves each fill-up with the date, station, gallons and price.</li>
-      <li><b>Your records stay with you.</b> It all stays on the SD card in the dash. There is no account to set up.</li>
+      <li><b>The details are already recorded.</b> It saves the date, the start and end time, the odometer at both ends and the miles for every drive.</li>
+      <li><b>It adds up your miles by month and by year.</b> You see your work miles, your personal miles and the drives you haven't marked yet.</li>
+      <li><b>At tax time, download one file.</b> You get the year's work drives as a spreadsheet you can hand to your accountant.</li>
+      <li><b>Your fuel costs are in the same place.</b> It saves each fill-up with the date, station, gallons and price.</li>
+      <li><b>Your records stay with you.</b> Everything stays on the SD card in the dash. You set up no account.</li>
     </ul>
   </section>
 
@@ -347,19 +347,19 @@
       <img class="rt-phone" src="pages/phone/trips_roadtrip.jpg?v=20261109a" width="600" height="1190" alt="The phone's road trip page: the Moab route by day with its totals" loading="lazy" decoding="async">
     </div>
     <ul class="feat in">
-      <li><b>Live on the dash.</b> Miles, hours, today's distance and money spent update as you drive.</li>
-      <li><b>A summary worth keeping.</b> At the end you get your best day, a fuel receipt, miles each day and the states you crossed.</li>
-      <li><b>The whole route on your phone.</b> Go day by day through every drive, elevation and fill-up, and export it to CSV, GPX or KML.</li>
+      <li><b>It updates live on the dash.</b> Miles, hours, today's distance and money spent change as you drive.</li>
+      <li><b>You get a summary worth keeping.</b> At the end you see your best day, a fuel receipt, miles each day and the states you crossed.</li>
+      <li><b>The whole route goes to your phone.</b> Go day by day through every drive, elevation and fill-up, and export it to CSV, GPX or KML.</li>
     </ul>
     <div class="row-wrap">
       <div class="row rt-row" id="rt-row" role="group" aria-label="Road trip screens" tabindex="0">
-        <div class="moment"><h3>Live</h3><p>Day 5, still going.</p><img src="pages/roadtrip/roadtrip-live-miles.png?v=20261209a" width="320" height="240" alt="Road trip live: 1,041 miles, day 5, 4 states" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Fuel</h3><p>What the trip has cost so far.</p><img src="pages/roadtrip/roadtrip-live-fuel.png?v=20261209a" width="320" height="240" alt="Road trip fuel: $220 spent, 69.4 gallons, 21 cents a mile" loading="lazy" decoding="async"></div>
-        <div class="moment ph"><h3>Each day</h3><p>Every day on its own map.</p><img src="pages/phone/trips_day.jpg?v=20261109a" width="600" height="1190" alt="The phone's day page: Tuesday May 19 over Red Mountain and Monarch Pass" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Receipt</h3><p>Gallons, mpg, cost per mile.</p><img src="pages/roadtrip/roadtrip-summary-2-receipt.png?v=20261209a" width="320" height="240" alt="Road trip receipt: 77.8 gallons, 15.2 mpg, $279 total" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Miles each day</h3><p>The long day stands out.</p><img src="pages/roadtrip/roadtrip-summary-3-miles-each-day.png?v=20261209a" width="320" height="240" alt="Road trip miles each day: best day 349 miles" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>States</h3><p>In the order you crossed them.</p><img src="pages/roadtrip/roadtrip-summary-4-states.png?v=20261209a" width="320" height="240" alt="Road trip states: CO, UT, AZ, NM" loading="lazy" decoding="async"></div>
-        <div class="moment ph"><h3>Days and fill-ups</h3><p>The whole trip in one table.</p><img src="pages/phone/trips_roadtrip_days.jpg?v=20261109a" width="600" height="1190" alt="The phone's road trip days table and fill-ups" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Live</h3><p>Watch the trip add up as you drive.</p><img src="pages/roadtrip/roadtrip-live-miles.png?v=20261209a" width="320" height="240" alt="Road trip live: 1,041 miles, day 5, 4 states" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Fuel</h3><p>See what the trip has cost so far.</p><img src="pages/roadtrip/roadtrip-live-fuel.png?v=20261209a" width="320" height="240" alt="Road trip fuel: $220 spent, 69.4 gallons, 21 cents a mile" loading="lazy" decoding="async"></div>
+        <div class="moment ph"><h3>Each day</h3><p>Each day gets its own map.</p><img src="pages/phone/trips_day.jpg?v=20261109a" width="600" height="1190" alt="The phone's day page: Tuesday May 19 over Red Mountain and Monarch Pass" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Receipt</h3><p>It adds up gallons, mpg and cost per mile.</p><img src="pages/roadtrip/roadtrip-summary-2-receipt.png?v=20261209a" width="320" height="240" alt="Road trip receipt: 77.8 gallons, 15.2 mpg, $279 total" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Miles each day</h3><p>Your long day stands out.</p><img src="pages/roadtrip/roadtrip-summary-3-miles-each-day.png?v=20261209a" width="320" height="240" alt="Road trip miles each day: best day 349 miles" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>States</h3><p>It lists the states in the order you crossed them.</p><img src="pages/roadtrip/roadtrip-summary-4-states.png?v=20261209a" width="320" height="240" alt="Road trip states: CO, UT, AZ, NM" loading="lazy" decoding="async"></div>
+        <div class="moment ph"><h3>Days and fill-ups</h3><p>See the whole trip in one table.</p><img src="pages/phone/trips_roadtrip_days.jpg?v=20261109a" width="600" height="1190" alt="The phone's road trip days table and fill-ups" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
@@ -367,37 +367,37 @@
   <section class="page" id="phone">
     <div class="head in"><h2>PHONE CONNECTED</h2></div>
     <div class="lead-row">
-      <p class="sub">Change settings, download logs, or update the firmware from your phone over Wi-Fi.</p>
+      <p class="sub">Join the clock's Wi-Fi with your phone. Then you can change settings, download logs and update the firmware.</p>
       <video data-play class="lead-shot" src="video/wifi.mp4" poster="video/wifi-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="SETTINGS, DATA, WIFI, START: the hotspot card with its QR code, then CONNECTED when a phone joins"></video>
     </div>
     <p class="sub photo-more"><a href="index.html#computer">Try the interactive phone demo &rarr;</a></p>
     <ul class="feat in">
-      <li><b>Trips.</b> Every drive and road trip on a map, day by day.</li>
-      <li><b>Your files.</b> A calendar shows every day it recorded. Pick the days you want and download them as one file.</li>
-      <li><b>Live data.</b> Watch every reading the truck reports, live.</li>
-      <li><b>Engine codes.</b> All the code tools are on the phone too.</li>
-      <li><b>Photos.</b> Send your own pictures to the clock's slideshow.</li>
-      <li><b>Updates over Wi-Fi.</b> The clock checks each update before it installs it.</li>
-      <li><b>Setup made easy.</b> Set up Wi-Fi, the state map, fuel stations, solar and Bluetooth batteries from your phone.</li>
+      <li><b>See your trips.</b> Every drive and road trip shows on a map, day by day.</li>
+      <li><b>Get your files.</b> A calendar shows every day it recorded. Pick the days you want and download them as one file.</li>
+      <li><b>Watch live data.</b> See every reading the truck reports, live.</li>
+      <li><b>Work with engine codes.</b> All the code tools are on the phone too.</li>
+      <li><b>Send photos.</b> Put your own pictures in the clock's slideshow.</li>
+      <li><b>Update over Wi-Fi.</b> The clock checks each update before it installs it.</li>
+      <li><b>Set things up from your phone.</b> Set up Wi-Fi, the state map, fuel stations, solar and Bluetooth batteries.</li>
     </ul>
     <div class="photo-band in" style="grid-column: 1">
-      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-49-thumb.webp" width="900" height="675" alt="OVERCLOCK updating its firmware in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>Updating over Wi-Fi, 2003 Tacoma</figcaption></figure>
+      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-49-thumb.webp" width="900" height="675" alt="OVERCLOCK updating its firmware in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>Updating over Wi-Fi in a 2003 Tacoma.</figcaption></figure>
     </div>
     <div class="row-wrap">
       <div class="progress"><i id="phone-progress"></i></div>
       <div class="row phones" id="phones" role="group" aria-label="Phone app screens" tabindex="0">
-        <div class="moment"><h3>Trips</h3><p>Every drive on a map, by day. Road trips too.</p><img src="pages/phone/trips.jpg?v=20261109a" width="600" height="1190" alt="The phone's Trips page: May with the Moab road trip and each day's miles" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Drives</h3><p>Drives by date.</p><img src="pages/phone/files.jpg?v=20261109a" width="600" height="1190" alt="The phone's Drives page: a calendar of logged days" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Live</h3><p>Live graphs of any reading.</p><img src="pages/phone/live.jpg?v=20261109a" width="600" height="1190" alt="The Live page: rpm, coolant, trims and timing" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Codes</h3><p>Codes, explained.</p><img src="pages/phone/codes.jpg?v=20261109a" width="600" height="1190" alt="The Codes page with three codes and a freeze frame" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Trips</h3><p>See every drive and road trip on a map, by day.</p><img src="pages/phone/trips.jpg?v=20261109a" width="600" height="1190" alt="The phone's Trips page: May with the Moab road trip and each day's miles" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Drives</h3><p>Find any drive by its date.</p><img src="pages/phone/files.jpg?v=20261109a" width="600" height="1190" alt="The phone's Drives page: a calendar of logged days" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Live</h3><p>Graph any reading, live.</p><img src="pages/phone/live.jpg?v=20261109a" width="600" height="1190" alt="The Live page: rpm, coolant, trims and timing" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Codes</h3><p>Read what each code means.</p><img src="pages/phone/codes.jpg?v=20261109a" width="600" height="1190" alt="The Codes page with three codes and a freeze frame" loading="lazy" decoding="async"></div>
         <div class="moment"><h3>Photos</h3><p>Send your own pictures to the clock's slideshow.</p><img src="pages/phone/photos.jpg?v=20261109a" width="600" height="1190" alt="The Photos page with pictures on the card" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Dates</h3><p>Birthdays, anniversaries and US holidays, on the clock on the day.</p><img src="pages/phone/dates.jpg?v=20261109a" width="600" height="1190" alt="The phone's Dates page: a list of birthdays, anniversaries and holidays" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Firmware</h3><p>Pick the file, send, verified before install.</p><img src="pages/phone/firmware.jpg?v=20261109a" width="600" height="1190" alt="The Firmware page showing the running version" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Setup</h3><p>Networks, solar, batteries, maps and data.</p><img src="pages/phone/setup.jpg?v=20261109a" width="600" height="1190" alt="The Setup page" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Networks</h3><p>Saved networks.</p><img src="pages/phone/networks.jpg?v=20261109a" width="600" height="1190" alt="The Networks page" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Solar and batteries</h3><p>Pair controllers, shunts and batteries. Combine into one bank.</p><img src="pages/phone/victron.jpg?v=20261109a" width="600" height="1190" alt="The Solar and batteries page" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Maps and data</h3><p>Border map and fuel stations.</p><img src="pages/phone/maps_data.jpg?v=20261109a" width="600" height="1190" alt="The Maps and data page" loading="lazy" decoding="async"></div>
-        <div class="moment"><h3>Dash log</h3><p>Support log.</p><img src="pages/phone/dash_log.jpg?v=20261109a" width="600" height="1190" alt="The Dash log page" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Dates</h3><p>Add birthdays and anniversaries. They show on the clock on the day, with US holidays.</p><img src="pages/phone/dates.jpg?v=20261109a" width="600" height="1190" alt="The phone's Dates page: a list of birthdays, anniversaries and holidays" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Firmware</h3><p>Pick the file and send it. The clock checks it before it installs.</p><img src="pages/phone/firmware.jpg?v=20261109a" width="600" height="1190" alt="The Firmware page showing the running version" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Setup</h3><p>Set up networks, solar, batteries and maps.</p><img src="pages/phone/setup.jpg?v=20261109a" width="600" height="1190" alt="The Setup page" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Networks</h3><p>Save the Wi-Fi networks it joins.</p><img src="pages/phone/networks.jpg?v=20261109a" width="600" height="1190" alt="The Networks page" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Solar and batteries</h3><p>Pair controllers, shunts and batteries, and combine them into one bank.</p><img src="pages/phone/victron.jpg?v=20261109a" width="600" height="1190" alt="The Solar and batteries page" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Maps and data</h3><p>Load the border map and fuel stations.</p><img src="pages/phone/maps_data.jpg?v=20261109a" width="600" height="1190" alt="The Maps and data page" loading="lazy" decoding="async"></div>
+        <div class="moment"><h3>Dash log</h3><p>Send me this log if you need help.</p><img src="pages/phone/dash_log.jpg?v=20261109a" width="600" height="1190" alt="The Dash log page" loading="lazy" decoding="async"></div>
       </div>
     </div>
     <aside class="soon-note in">
@@ -417,18 +417,18 @@
       <video data-play class="lead-shot" src="video/camp.mp4" poster="video/camp-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The SOLAR page through a day, the house battery and its cells, the WEATHER page with a storm coming, the CAMP level view, and the STARTER battery page"></video>
     </div>
     <ul class="feat in">
-      <li><b>Solar and house battery.</b> Works with Victron and Renogy charge controllers over Bluetooth. It shows solar input, battery current and charge. Bluetooth lithium batteries are being tested brand by brand; link several and they show as one bank.</li>
-      <li><b>Fridge and freezer watch.</b> Add a wireless RuuviTag Pro sensor and it warns you before your food gets warm. Sensors are sold separately by Ruuvi.</li>
-      <li><b>Camp level.</b> It shows how much to raise each wheel to get level.</li>
-      <li><b>Records while parked.</b> It wakes every 15, 30 or 60 minutes and records every wireless sensor. Between wakes it draws under 1 mA.</li>
-      <li><b>Storm warning.</b> The built-in barometer watches overnight for incoming storms.</li>
-      <li><b>Sunrise and sunset.</b> Exact times for wherever you are.</li>
-      <li><b>Starter battery health.</b> OVERCLOCK checks it every time you start the truck.</li>
+      <li><b>It shows your solar and house battery.</b> It works with Victron and Renogy charge controllers over Bluetooth. It shows solar input, battery current and charge. I'm testing Bluetooth lithium batteries brand by brand. Link several and they show as one bank.</li>
+      <li><b>It watches the fridge and freezer.</b> Add a wireless RuuviTag Pro sensor, and it warns you before your food gets warm. Ruuvi sells the sensors.</li>
+      <li><b>It levels your camp.</b> It shows how much to raise each wheel to get level.</li>
+      <li><b>It records while parked.</b> It wakes every 15, 30 or 60 minutes and records every wireless sensor. Between wakes it draws under 1 mA.</li>
+      <li><b>It warns you about storms.</b> The built-in barometer watches overnight for incoming storms.</li>
+      <li><b>It knows sunrise and sunset</b> for wherever you are.</li>
+      <li><b>It checks your starter battery</b> every time you start the truck.</li>
     </ul>
     <div class="photo-band in" style="grid-column: 1">
-      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-45-thumb.webp" width="900" height="675" alt="The SOLAR page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>SOLAR, 2003 Tacoma</figcaption></figure>
-      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-46-thumb.webp" width="900" height="675" alt="The HOUSE battery page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>HOUSE battery, 2003 Tacoma</figcaption></figure>
-      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-47-thumb.webp" width="900" height="675" alt="The CAMP level page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>CAMP level, 2003 Tacoma</figcaption></figure>
+      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-45-thumb.webp" width="900" height="675" alt="The SOLAR page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>Solar at camp in a 2003 Tacoma.</figcaption></figure>
+      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-46-thumb.webp" width="900" height="675" alt="The HOUSE battery page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>The house battery in a 2003 Tacoma.</figcaption></figure>
+      <figure><a href="photos.html#tacoma"><img src="pages/trucks/truck-47-thumb.webp" width="900" height="675" alt="The CAMP level page in a 2003 Tacoma" loading="lazy" decoding="async"></a><figcaption>Leveling camp in a 2003 Tacoma.</figcaption></figure>
     </div>
     <figure class="camp-photo in"><img src="pages/story/camp-tent.webp" width="1800" height="1350" alt="A 1997 4Runner at a campsite with its rooftop tent open and the ladder down" loading="lazy" decoding="async"></figure>
   </section>
@@ -439,20 +439,20 @@
   <section class="page" id="yours">
     <div class="head in"><h2>FACES AND LAYOUTS</h2></div>
     <div class="lead-row">
-      <p class="sub">2 fonts, 10 colors, 12 or 24-hour, four configurable corners.</p>
+      <p class="sub">Make the screen yours. Pick from 2 fonts and 10 colors, a 12 or 24-hour clock, and what each corner shows.</p>
       <video data-play class="lead-shot" src="video/faces.mp4" poster="video/faces-poster.jpg" muted loop playsinline preload="none" width="1200" height="938" aria-label="The clock in eight looks: digital and classic fonts, different time and corner colors, different corner readings, 12 and 24-hour time"></video>
     </div>
     <ul class="feat in">
-      <li><b>Four corners you can set how you want.</b> There are five ready-made layouts, or save up to three of your own.</li>
-      <li><b>Color-coded gauges.</b> A gauge changes color when its reading is high or low.</li>
-      <li><b>Guided setup.</b> The clock walks you through everything the first time you turn it on.</li>
-      <li><b>Six startup screens,</b> and you can put your truck's name under the logo. <a href="startup.html">See them &rarr;</a></li>
-      <li><b>Pick your font and icons.</b> In SETTINGS, then STYLE: OXANIUM or CLASSIC for the words, color or green icons.</li>
+      <li><b>Set the four corners how you want.</b> Pick one of five ready-made layouts, or save up to three of your own.</li>
+      <li><b>Gauges change color</b> when a reading is high or low.</li>
+      <li><b>It walks you through setup</b> the first time you turn it on.</li>
+      <li><b>Pick from six startup screens,</b> and put your truck's name under the logo. <a href="startup.html">See them &rarr;</a></li>
+      <li><b>Pick your font and icons.</b> Go to SETTINGS, then STYLE. Pick OXANIUM or CLASSIC for the words, and color or green icons.</li>
     </ul>
     <div class="photo-band in trans-shots">
-      <figure><img src="pages/font-oxanium.png" width="320" height="240" alt="The GAUGES page in the OXANIUM font" loading="lazy" decoding="async"><figcaption>OXANIUM.</figcaption></figure>
-      <figure><img src="pages/font-classic.png" width="320" height="240" alt="The GAUGES page in the CLASSIC font" loading="lazy" decoding="async"><figcaption>CLASSIC.</figcaption></figure>
-      <figure><img src="pages/icons-green.png" width="320" height="240" alt="The APPS page with green line icons" loading="lazy" decoding="async"><figcaption>Green icons.</figcaption></figure>
+      <figure><img src="pages/font-oxanium.png" width="320" height="240" alt="The GAUGES page in the OXANIUM font" loading="lazy" decoding="async"><figcaption>The OXANIUM font.</figcaption></figure>
+      <figure><img src="pages/font-classic.png" width="320" height="240" alt="The GAUGES page in the CLASSIC font" loading="lazy" decoding="async"><figcaption>The CLASSIC font.</figcaption></figure>
+      <figure><img src="pages/icons-green.png" width="320" height="240" alt="The APPS page with green line icons" loading="lazy" decoding="async"><figcaption>The green icons.</figcaption></figure>
     </div>
   </section>
 
@@ -470,17 +470,17 @@
   <section class="page" id="built">
     <div class="head in"><h2>PURPOSE-BUILT HARDWARE</h2></div>
     <div class="lead-row">
-      <p class="sub">Custom board designed for these trucks. Parts chosen to handle dash heat and vibration.</p>
+      <p class="sub">I designed the board for these trucks. I chose parts that handle dash heat and vibration.</p>
       <div class="lead-shot boards"><img class="b1" src="pages/board-top-cut.webp" width="1074" height="773" alt="The circuit board, top: main processor, screen connector, memory card slot" loading="lazy" decoding="async"><img class="b2" src="pages/board-bottom-cut.webp" width="1000" height="829" alt="The circuit board, underside: coprocessor, GPS, screw terminals, factory plug" loading="lazy" decoding="async"></div>
     </div>
     <ul class="feat in">
-      <li><b>Two processors,</b> so the screen stays quick while it logs everything.</li>
-      <li><b>A bright, sharp screen.</b> It's readable in the sun and dims at night.</li>
-      <li><b>Built-in barometer.</b> OVERCLOCK tracks weather trends, warns of storms and checks your altitude against GPS.</li>
-      <li><b>Precision voltmeter.</b> It accurately measures resting, charging and cranking voltage.</li>
-      <li><b>Built-in gyro and accelerometer</b> for precise camp leveling and accurate off-road tilt.</li>
-      <li><b>Protected.</b> It has a fuse and surge protection, and wiring the power backwards won't hurt it.</li>
-      <li><b>Designed and tested in Washington.</b></li>
+      <li><b>It has two processors,</b> so the screen stays quick while it logs everything.</li>
+      <li><b>The screen is bright and sharp.</b> You can read it in the sun, and it dims at night.</li>
+      <li><b>It has a built-in barometer.</b> It tracks weather trends, warns of storms and checks your altitude against GPS.</li>
+      <li><b>It has a precision voltmeter.</b> It measures resting, charging and cranking voltage.</li>
+      <li><b>It has a built-in gyro and accelerometer</b> for precise camp leveling and off-road tilt.</li>
+      <li><b>It's protected.</b> It has a fuse and surge protection, and wiring the power backwards won't hurt it.</li>
+      <li><b>It's designed and tested in Washington.</b></li>
     </ul>
   </section>
 
@@ -491,10 +491,10 @@
       <img class="lead-shot" src="pages/clock-widgets.jpg?v=20261209a" width="1200" height="938" alt="The clock face with four live widgets" loading="lazy">
     </div>
     <ul class="feat in">
-      <li><b>Add sensors over time.</b> Up to four probes, four wireless temp sensors, trans temp and oil or fuel pressure. Each appears as a gauge and in the logs once connected. <a href="senders.html">See the senders it supports today.</a></li>
-      <li><b>Add solar when you're ready.</b> Pair it with the knob and it's on the screen.</li>
-      <li><b>Easy Wi-Fi updates from your phone,</b> with new features added often.</li>
-      <li><b>Room to expand.</b> An expansion port leaves room for future add-ons. <a href="#module">The Engine Module is the first.</a></li>
+      <li><b>Add sensors over time.</b> Add up to four probes, four wireless temp sensors, trans temp and oil or fuel pressure. Each one shows as a gauge and in the logs once it's connected. <a href="senders.html">See the senders it supports today.</a></li>
+      <li><b>Add solar when you're ready.</b> Pair it with the knob, and it's on the screen.</li>
+      <li><b>Update it over Wi-Fi from your phone.</b> I add new features often.</li>
+      <li><b>It has room to grow.</b> An expansion port leaves room for future add-ons. <a href="#module">The Engine Module is the first.</a></li>
     </ul>
   </section>
 
@@ -502,12 +502,12 @@
     <div class="head in"><h2>COMING: THE ENGINE MODULE</h2></div>
     <p class="sub rt-sub">One add-on box plugs into OVERCLOCK's expansion port and adds the extra gauges a boosted or engine-swapped truck wants. Every reading shows as a gauge on the clock and is logged with each drive. It's in development now. Price and date to be announced.</p>
     <ul class="feat in">
-      <li><b>Six sender inputs.</b> Add up to 6 more pressures and temperatures, so boost, oil pressure and fuel pressure can all show at once. Each input can be set for the sender you connect.</li>
-      <li><b>Air-fuel ratio.</b> Any one of the six inputs can read AFR from your own wideband kit.</li>
-      <li><b>Exhaust temperature.</b> Two inputs take exhaust temperature probes.</li>
-      <li><b>Aftermarket engine computers.</b> Running a standalone engine computer? The module reads engine data straight from its CAN link, so a swapped truck with no OBD port still gets a full set of gauges.</li>
-      <li><b>Animated LED output.</b> A programmable output drives an addressable LED bar for shift lights, warning colors and animations.</li>
-      <li><b>Tach output.</b> The module sends a tach signal to your factory tachometer on engine-swapped trucks.</li>
+      <li><b>It adds six sender inputs.</b> Add up to 6 more pressures and temperatures, so boost, oil pressure and fuel pressure can all show at once. You set each input for the sender you connect.</li>
+      <li><b>It reads air-fuel ratio.</b> Any one of the six inputs can read AFR from your own wideband kit.</li>
+      <li><b>It reads exhaust temperature.</b> Two inputs take exhaust temperature probes.</li>
+      <li><b>It reads aftermarket engine computers.</b> Running a standalone engine computer? The module reads engine data from its CAN link, so a swapped truck with no OBD port still gets a full set of gauges.</li>
+      <li><b>It drives an LED bar.</b> A programmable output runs an addressable LED bar for shift lights, warning colors and animations.</li>
+      <li><b>It drives your factory tach.</b> The module sends a tach signal to the factory tachometer on engine-swapped trucks.</li>
     </ul>
     <p class="sub rt-sub module-need" style="margin-top: 36px"><b>What you need:</b> the module plugs into the expansion port on your OVERCLOCK. Sensors, probes, the wideband kit and the LED bar are not included.</p>
   </section>
