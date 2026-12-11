@@ -1,4 +1,4 @@
-// AIR THE TIRES: pick a tire, give it trouble, or tap a button to air it down or up (tap again to stop).
+// AIR THE TIRES: pick a tire and tap a button to air it down or up (tap again to stop).
 // The page keeps the true pressure and shows it on its own gauge (the hose gauge).
 // The clock gets it through the web build's tire hooks and shows what its sensor sends,
 // so its number can lag a little. Hooks used when the build has them:
@@ -9,7 +9,9 @@
   const root = $('#tires'); if (!root) return;
   const NAMES = ['FRONT LEFT', 'FRONT RIGHT', 'REAR LEFT', 'REAR RIGHT'];
   const START = 36, LOW = 26, FLAT = 15, MAX = 50;
-  const RATE = { leak: -0.2, flat: -1.5, fix: 1.5, down: -0.3, up: 0.15 };   // air rates close to a real deflator and a portable compressor   // PSI per second
+  const RATE = { leak: -2, flat: -12, fix: 4, down: -0.3, up: 0.15 };
+  // Trouble plays fast on the gauge, then the clock jumps ahead the time it may take to read that tire.
+  const END = { leak: 24, flat: 3, fix: START }, JUMP = { leak: 120000, flat: 60000, fix: 60000 };   // air rates close to a real deflator and a portable compressor   // PSI per second
   const AIR_TO = { down: 18, up: START };
   const psi = [START, START, START, START];
   let pick = 0, runs = {}, hold = null, handed = false, last = performance.now();
@@ -52,13 +54,18 @@
     hand(); runs[pick] = { kind };
     if (has('park')) clock().park(false);   // LOSING AIR needs the truck moving
     if (clock() && kind !== 'fix') clock().goto('Tires');
-    const rolling = has('moving') ? clock().moving() : true;
-    say.textContent = kind === 'leak' ? NAMES[pick] + ' is losing air slowly. Driving, the clock reads one tire every 30 seconds. Watch for LOSING AIR, then LOW TIRE.'
-      : kind === 'flat' ? NAMES[pick] + ' just went flat. The clock warns at its next reading of that tire.' + (rolling ? '' : ' Stopped, it says LOW TIRE. Rolling, it says LOSING AIR.')
-      : 'Back to ' + START + ' PSI. The clock catches up at its next reading.';
+    say.textContent = kind === 'leak' ? NAMES[pick] + ' is losing air. Watch the clock warn you.'
+      : kind === 'flat' ? NAMES[pick] + ' just went flat. Watch the clock warn you.'
+      : NAMES[pick] + ' is back to ' + START + ' PSI.';
     troubleButtons(); noHooks();
   }));
 
+  // Jump the clock ahead past its next reading of that tire, so the warning shows now.
+  function jump(kind, i) {
+    if (!has('skip') || !has('tire')) return;
+    psi.forEach((p, n) => clock().tire(n, Math.round(p * 10) / 10));
+    setTimeout(() => clock().skip(JUMP[kind]), 300);
+  }
   const LABEL = { down: 'Air down', up: 'Air up' };
   function holdStart(kind, b) {
     if (hold) return;
@@ -95,11 +102,10 @@
     const dt = Math.min(0.25, (now - last) / 1000); last = now;
     let changed = false;
     for (const k of Object.keys(runs)) {
-      const i = +k, run = runs[k], r = RATE[run.kind];
-      const floor = run.kind === 'flat' ? 2 : 0;
-      const nv = run.kind === 'fix' ? Math.min(START, psi[i] + r * dt) : Math.max(floor, psi[i] + r * dt);
+      const i = +k, run = runs[k], r = RATE[run.kind], end = END[run.kind];
+      const nv = r > 0 ? Math.min(end, psi[i] + r * dt) : Math.max(end, psi[i] + r * dt);
       if (nv !== psi[i]) { psi[i] = nv; changed = true; }
-      if (run.kind === 'fix' && psi[i] >= START) { delete runs[k]; troubleButtons(); }
+      if (nv === end) { delete runs[k]; troubleButtons(); jump(run.kind, i); }
     }
     if (hold) {
       const i = hold.tire, to = AIR_TO[hold.kind];

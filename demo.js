@@ -20,7 +20,7 @@
   // has none until the owner sets one. The Over-boost fault button adds BOOST_LIM (5 psi,
   // low enough that the drive goes over it) so the warning shows only when asked for.
   const BOOST = { op_range: 7, gauge_panes: [1, 2, 21, 5] }, BOOST_LIM = { bst_lim: 5 };
-  const BOOST_SKIP = 500000;   // start boost about 8 minutes into the drive, just before the first over-boost
+  const BOOST_SKIP = 548000;   // start boost about 9 minutes into the drive, seconds before the first over-boost
   // STARTUP (firmware 0.99.154): six startup screens. The demo page starts on STRIPES, the default; a
   // pick saves the style and restarts the clock so the startup plays live. No name is
   // set, so the line under OVERCLOCK is the clock's own default, FIELD COMPUTER.
@@ -133,8 +133,9 @@
   // (channel ids, gauge_channel.h: 1 SPEED, 2 RPM, 3 COOLANT, 5 VOLTS, 21 OIL PSI).
   const PANES = { overheat: [3, 2, 1, 5], lowoil: [21, 2, 3, 5], loselink: [1, 2, 3, 5] }, PANES_DEFAULT = [1, 2, 3, 5];
   const SHOW = { overheat: ['Gauges', 'Watch COOLANT climb'], nocharge: ['Voltage', 'Watch the volts sag'], overvolt: ['Voltage', 'Watch the volts creep up'],
-                 lowoil: ['Gauges', 'Watch OIL PRESSURE fall'], towing: ['Towing', 'Watch trans and coolant on the grade'], loselink: ['Gauges', 'Watch the engine readings drop out'],
+                 lowoil: ['Gauges', 'Watch OIL PRESSURE fall'], towing: ['Gauges', 'Watch TRANS TEMP climb on the grade'], loselink: ['Gauges', 'Watch the engine readings drop out'],
                  fridgewarm: ['Temp', 'Watch FRIDGE warm up'], fridgecold: ['Temp', 'Watch FRIDGE drop'], freezerthaw: ['Temp', 'Watch FREEZER warm up'] };
+  const JUMP = { overheat: 10000, nocharge: 10000, overvolt: 10000, lowoil: 10000, fridgewarm: 10000, fridgecold: 10000, freezerthaw: 10000, towing: 100000 };
   const TAKEOVER = ev => ['overheat', 'nocharge', 'overvolt', 'lowoil', 'towing', 'fridgewarm', 'fridgecold', 'freezerthaw'].includes(ev);
   function runFault(ev) {
     const s = SHOW[ev];
@@ -142,7 +143,10 @@
     // The demo truck runs without a freezer probe; the freezer button adds one so TEMP shows it.
     if (clock.freezer && (ev === 'freezerthaw' || ev === 'fridgewarm' || ev === 'fridgecold')) clock.freezer(ev === 'freezerthaw');
     if (s) clock.goto(s[0]);
-    setTimeout(() => { clock.event(ev); markRunning(); }, s ? 400 : 0);
+    if (ev === 'towing' && clock.gauges) { clock.gauges(20, 3, 2, 5); clock.goto('Gauges'); setTimeout(() => clock.click(), 300); }   // the big TRANS TEMP page follows the climb
+    setTimeout(() => { clock.event(ev); markRunning(); }, s ? 700 : 0);
+    // A demo, not a sim: after a moment of the climb, jump ahead so the warning comes in seconds.
+    if (JUMP[ev] && clock.skip) setTimeout(() => { if (clock && clock.eventRunning() === ev) clock.skip(JUMP[ev]); }, 2200);
   }
   // Over-boost is a setting, not a fault the firmware plays: boost sensor on, limit at 5 psi,
   // clock restarted a little before the drive's first hard pull.
@@ -159,7 +163,7 @@
     $$('#faults .btn[data-event]').forEach(b => b.classList.toggle('running', b.dataset.event === r));
     const s = r && SHOW[r];
     $$('#faults .btn[data-ob]').forEach(b => b.classList.toggle('running', boostLim && !r));
-    $('#fault-now').textContent = !r && boostLim ? 'Over-boost: the limit is set to 5 psi. Watch BOOST PSI. The warning takes the screen on the next hard pull, in about a minute.' : !r ? 'Nothing running.' : (NAMES[r] || r) + (s ? ': ' + s[1] + (TAKEOVER(r) ? '. The alert takes the screen in about 15 to 20 seconds.' : '.') : '.');
+    $('#fault-now').textContent = !r && boostLim ? 'Over-boost: the limit is set to 5 psi. Watch BOOST PSI. The warning takes the screen on the next hard pull.' : !r ? 'Nothing running.' : (NAMES[r] || r) + (s ? ': ' + s[1] + (TAKEOVER(r) ? '. The alert takes the screen in about 15 to 20 seconds.' : '.') : '.');
   }
   setInterval(markRunning, 1500);
   // RESET: stop whatever is running, clear the codes it set, back to a healthy truck.
