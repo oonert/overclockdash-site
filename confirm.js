@@ -4,7 +4,7 @@
         -> { ok: true, truck: "1997 4Runner SR5", deadline: "2026-12-05", deadlineText: "December 5" }
         -> { ok: false }                      (unknown code)
    2. Send the answers:  POST API  (form-encoded, no preflight)
-        action=confirm, k, want (Yes|No), deposit, truck, ship (US|Overseas), dongle, note, page
+        action=confirm, k, want (Yes|No), deposit, truck, ship (US|Canada|Overseas), dongle, note, page
         -> { ok: true, onTime: true|false }  (the script decides on time from its own clock and the deadline)
         -> { ok: false, error: "bad_code" }
    All customer-facing words are the presale chat's (claude/PRESALE_COMMS_PLAN.md). Don't reword here. */
@@ -56,6 +56,10 @@
     $('cf-yes').hidden = (w === 'No');
     go.textContent = (w === 'No') ? 'Take me off the list' : 'Confirm';
     go.disabled = !w;
+    // shipping notes (Canada wording from the presale chat, 2026-12-07; request from the interest list chat, 2026-12-11)
+    var s = val('ship');
+    $('cf-ship-ca').hidden = (s !== 'Canada');
+    $('cf-ship-os').hidden = (s !== 'Overseas');
   }
   form.addEventListener('change', syncWant);
 
