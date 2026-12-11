@@ -10,7 +10,7 @@
   // Which page the page last sent the clock to. Null once the knob is used, since it can change pages.
   // TIP THE TRUCK skips goto('Tilt') when already there: each goto re-enters the page, which clears the screen.
   let onPage = null;
-  const FW_STAMP = '2026-12-09b';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
+  const FW_STAMP = '2026-12-10a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
   const FW = new URLSearchParams(location.search).get('fw') === 'v1' ? null : 'v2';   // ?fw=v1 falls back to the V1 demo build
   const status = $('#status');
   function frameWidth() { return phone() ? Math.round((window.innerWidth - 24) * 0.68) : Math.min(560, Math.round(window.innerWidth * 0.42)); }
