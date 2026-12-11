@@ -33,7 +33,7 @@
   <p class="updated">OVERCLOCK adds about 2 to 5 percent to what your truck already draws while parked, and shuts itself off if the battery gets low.</p>
 
   <h2>Driving</h2>
-  <p>With the key on and the screen on, OVERCLOCK draws about a tenth of an amp, about as much as one dashboard bulb. With the Wi-Fi hotspot on, a little more. An hour of driving uses about 110 mAh, less than a fifth of a percent of a typical starter battery, and the alternator covers it anyway.</p>
+  <p>With the key on and the screen on, OVERCLOCK draws about a tenth of an amp, about as much as one dashboard bulb. It draws a little more with the Wi-Fi hotspot on. An hour of driving uses about 110 mAh, less than a fifth of a percent of a typical starter battery, and the alternator covers it anyway.</p>
 
   <h2>Key off</h2>
   <p>The clock stays on for 15 seconds after you turn the key off, so a stall or a quick restart doesn't interrupt it. Then it saves your trip and logs and switches itself fully off, about 18 to 19 seconds after the key. Each key-off costs about 0.6 mAh.</p>
@@ -42,7 +42,7 @@
   <p>Between check-ins the board is switched off, not sleeping. The only thing awake is the clock chip and the circuit that wakes it, which draws under 1 mA. That is the number that matters for a truck that sits.</p>
 
   <h2>Parked check-ins</h2>
-  <p>While parked, OVERCLOCK wakes on a schedule you pick: every hour (the default), every 30 minutes, or every 15 minutes. Each wake runs about 19 seconds: a GPS fix, the temperature probes, the barometer, and your solar and battery readings if you have them, then one line in the log and back off. About 0.6 mAh per wake.</p>
+  <p>While parked, OVERCLOCK wakes on a schedule you pick: every hour (the default), every 30 minutes, or every 15 minutes. Each wake runs about 19 seconds. It gets a GPS fix and reads the temperature probes, the barometer, and your solar and battery readings if you have them. Then it writes one line in the log and turns off. Each wake uses about 0.6 mAh.</p>
   <ul class="lic">
     <li>Hourly (the default): about 15 mAh a day</li>
     <li>Every 30 minutes: about 30 mAh a day</li>
@@ -52,13 +52,13 @@
 
   <h2>Protection</h2>
   <ul class="lic">
-    <li><b>Low-battery cutoff.</b> Set it to 11.8 V (the default), 12.0 V, or never. Two low readings in a row pause the check-ins. It then rechecks only every 6 hours until the battery is back up by 0.2 V or the truck is driven.</li>
-    <li><b>No restart loops.</b> If the battery is disconnected while parked, the clock stays off until the key comes on, and it never restarts more than three times with the key off.</li>
-    <li><b>Cranking.</b> Brownout protection on the board means a cranking sag doesn't corrupt settings or logs.</li>
-    <li><b>The OBD2 dongle.</b> We recommend the upgraded dongle: it shuts itself off 30 minutes after you park, so only unplug it for long storage. The standard one stays on, so unplug it if the truck will sit for more than about a week. If you drive every day, either one is fine. <a href="dongles.html">Which OBD dongle?</a></li>
+    <li>You can set the low-battery cutoff to 11.8 V (the default), 12.0 V, or never. Two low readings in a row pause the check-ins. It then rechecks only every 6 hours until the battery is back up by 0.2 V or the truck is driven.</li>
+    <li>The clock can't get stuck in a restart loop. If the battery is disconnected while parked, the clock stays off until the key comes on, and it never restarts more than three times with the key off.</li>
+    <li>Cranking doesn't hurt it. The board has brownout protection, so a cranking sag doesn't corrupt settings or logs.</li>
+    <li>We recommend the upgraded OBD2 dongle. It shuts itself off 30 minutes after you park, so unplug it only for long storage. The standard one stays on, so unplug it if the truck will sit for more than about a week. If you drive every day, either one is fine. <a href="dongles.html">Which OBD dongle?</a></li>
   </ul>
 
-  <p class="updated">Figures are bench measurements of a V2 board at 12.6 V, rounded. The running figure matched the truck.</p>
+  <p class="updated">These figures are bench measurements of one board at 12.6 V, rounded. The running figure matched the truck.</p>
 </main>
 <footer class="foot-small">
   <p>&copy; 2026 OVERCLOCK Field Computer. Questions? <a href="mailto:hello@overclockdash.com">hello@overclockdash.com</a></p>
