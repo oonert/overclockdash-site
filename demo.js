@@ -32,7 +32,10 @@
     if (clock) { clock.destroy(); clock = null; }
     status.textContent = 'Loading the firmware (about 4 MB)...';
     try {
-      clock = await OverclockDemoTruck.mount($('#clock'), { frame: which, frameWidth: frameWidth(), base: 'dist/', v: FW_STAMP, fw: FW, serial: new URLSearchParams(location.search).has('serial'), dial: false, storage: null, alerts: { storm: false }, settings: Object.assign({ spl_style: splStyle }, boostOn ? BOOST : {}, boostOn && boostLim ? BOOST_LIM : {}), skip: boostOn ? BOOST_SKIP : undefined });
+      clock = await OverclockDemoTruck.mount($('#clock'), { frame: which, frameWidth: frameWidth(), base: 'dist/', v: FW_STAMP, fw: FW, serial: new URLSearchParams(location.search).has('serial'), dial: false, storage: null, alerts: { storm: false }, settings: Object.assign({ spl_style: splStyle }, boostOn ? BOOST : {}, boostOn && boostLim ? BOOST_LIM : {}), skip: boostOn ? 0 : undefined });
+      // Boost starts 9 minutes into the drive. Hold the tires steady first, or the slow leak
+      // in the tire script reaches LOW TIRE on the way there and covers the boost demo.
+      if (boostOn) { if (clock.tire) for (let i = 0; i < 4; i++) clock.tire(i, 36); clock.skip(BOOST_SKIP); const c = clock; await new Promise(ok => { const t = setInterval(() => { if (c !== clock || !c.skipping()) { clearInterval(t); ok(); } }, 50); }); if (c !== clock) return; }
       if (boostOn) clock.goto('Gauges');   // GAUGES updates live; the big BOOST page holds still in the browser demo
       onPage = null; { const go = clock.goto.bind(clock); clock.goto = pg => { onPage = pg; go(pg); }; for (const k of ['turn', 'press', 'click', 'longPress']) if (clock[k]) { const f = clock[k].bind(clock); clock[k] = (...x) => { onPage = null; return f(...x); }; } } status.textContent = ''; showHint(); window.__clock = clock; $('#pv-open').hidden = false;   // for testing from the console
       $('#fw').textContent = clock.version;
@@ -138,6 +141,8 @@
   const JUMP = { overheat: 10000, nocharge: 10000, overvolt: 10000, lowoil: 10000, fridgewarm: 10000, fridgecold: 10000, freezerthaw: 10000, towing: 100000 };
   const TAKEOVER = ev => ['overheat', 'nocharge', 'overvolt', 'lowoil', 'towing', 'fridgewarm', 'fridgecold', 'freezerthaw'].includes(ev);
   function runFault(ev) {
+    // The boost sensor uses the oil pressure input, so the oil fault needs the boost sensor off first.
+    if (ev === 'lowoil' && boostOn) { boostOn = false; boostLim = false; boostButtons(); mountClock(currentCase).then(() => { if (clock) runFault(ev); }); return; }
     const s = SHOW[ev];
     if (PANES[ev] && clock.gauges) clock.gauges(...PANES[ev]);
     // The demo truck runs without a freezer probe; the freezer button adds one so TEMP shows it.
