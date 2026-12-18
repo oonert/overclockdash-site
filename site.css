@@ -756,3 +756,7 @@ section.page > .fcards { grid-column: 1 / -1; }
 .fcard:hover .fcard-go { text-decoration: underline; }
 @media (max-width: 1000px) { .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .fcards { grid-template-columns: 1fr; } }
+
+/* presale banner: up Dec 17, take down Jan 5 (presale chat sends the open-store wording) */
+.presale-banner { display: block; padding: 10px 20px; background: var(--amber); color: #000; font-size: 16px; line-height: 1.4; font-weight: 600; text-align: center; text-decoration: none; }
+.presale-banner:hover, .presale-banner:focus-visible { text-decoration: underline; }
