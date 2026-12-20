@@ -745,7 +745,7 @@ h2[id] { scroll-margin-top: 20px; }
 .pvf-tip { color: var(--muted); font-size: 14px; margin-left: 14px; }
 
 /* home: four feature cards under IT'S A COMPUTER (2026-12-02) */
-.fcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 var(--margin); margin-top: 28px; }
+.fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0 var(--margin); margin-top: 28px; }
 section.page > .fcards { grid-column: 1 / -1; }
 .fcard { display: flex; flex-direction: column; background: var(--panel); border-top: 3px solid var(--amber); padding: 18px; color: var(--ink); text-decoration: none; }
 .fcard img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #000; border: 1px solid #2a2a2a; border-radius: 6px; }

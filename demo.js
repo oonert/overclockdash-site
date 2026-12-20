@@ -10,7 +10,7 @@
   // Which page the page last sent the clock to. Null once the knob is used, since it can change pages.
   // TIP THE TRUCK skips goto('Tilt') when already there: each goto re-enters the page, which clears the screen.
   let onPage = null;
-  const FW_STAMP = '2026-12-12a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
+  const FW_STAMP = '2026-12-20a';   // bump when dist/ is rebuilt, so browsers fetch the new firmware
   const FW = new URLSearchParams(location.search).get('fw') === 'v1' ? null : 'v2';   // ?fw=v1 falls back to the V1 demo build
   const status = $('#status');
   function frameWidth() { return phone() ? Math.round((window.innerWidth - 24) * 0.68) : Math.min(560, Math.round(window.innerWidth * 0.42)); }
@@ -26,13 +26,35 @@
   // set, so the line under OVERCLOCK is the clock's own default, FIELD COMPUTER.
   let splStyle = 0;
   let boostOn = new URLSearchParams(location.search).has('boost'), boostLim = false;
+  // TRAIL (firmware 0.99.226): the demo truck's road drive never turns round, so the Trail
+  // drive button swaps in a made-up forest road (dist/trail-drive.csv: out, a turn-round at
+  // the top, and back with one side trip off the line), then works the knob the way a driver would.
+  let trailOn = false, trailCsv = null;
+  const trailSay = $('#trail-say');
+  const wait = ms => new Promise(ok => setTimeout(ok, ms));
+  async function skipWait(c, ms) { c.skip(ms); await new Promise(ok => { const t = setInterval(() => { if (c !== clock || !c.skipping()) { clearInterval(t); ok(); } }, 50); }); return c === clock; }
+  async function waypoint(c, turns) {   // the real move: press, two clicks right while held, let go; then pick the kind
+    c.press(true); await wait(180); c.turn(1); await wait(240); c.turn(1); await wait(260); c.press(false); await wait(1300);
+    for (let i = 0; i < Math.abs(turns); i++) { c.turn(Math.sign(turns)); await wait(260); }
+    await wait(300); c.click(); await wait(900);
+  }
+  async function trailScript(c) {
+    trailSay.textContent = 'The truck drives up a forest road. The clock records the trail and saves two waypoints.';
+    if (c.tire) for (let i = 0; i < 4; i++) c.tire(i, 36);   // no slow leak: LOSING AIR would cover the trail
+    while (c === clock && c.skipping()) await wait(50); await wait(1500); if (c !== clock) return; c.goto('Trail'); await wait(1300); if (c !== clock) return; c.click(); await wait(700);   // START NEW TRAIL (the knob must be up before a skip, or the skip holds it)
+    if (!await skipWait(c, 95000)) return; await waypoint(c, -5);   // GATE (the picker opens on PIN)
+    if (!await skipWait(c, 90000)) return; await waypoint(c, -3);   // VIEW
+    if (!await skipWait(c, 62000) || !trailOn) return;
+    c.click(); await wait(500); c.click(); await wait(400);   // the whole trail
+    trailSay.textContent = 'The truck turns round at the top. When the clock asks, turn the knob one click and press it to choose RETURN. The clock then counts down to each turn on the way back.';
+  }
   async function mountClock(which) {
     currentCase = which; if (window.__setTruck) window.__setTruck(which);
     $$('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.case === which)));
     if (clock) { clock.destroy(); clock = null; }
     status.textContent = 'Loading the firmware (about 4 MB)...';
     try {
-      clock = await OverclockDemoTruck.mount($('#clock'), { frame: which, frameWidth: frameWidth(), base: 'dist/', v: FW_STAMP, fw: FW, serial: new URLSearchParams(location.search).has('serial'), dial: false, storage: null, alerts: { storm: false }, settings: Object.assign({ spl_style: splStyle }, boostOn ? BOOST : {}, boostOn && boostLim ? BOOST_LIM : {}), skip: boostOn ? 0 : undefined });
+      clock = await OverclockDemoTruck.mount($('#clock'), { frame: which, frameWidth: frameWidth(), base: 'dist/', v: FW_STAMP, fw: FW, serial: new URLSearchParams(location.search).has('serial'), dial: false, storage: null, alerts: { storm: false }, settings: Object.assign({ spl_style: splStyle }, boostOn ? BOOST : {}, boostOn && boostLim ? BOOST_LIM : {}), skip: boostOn || trailOn ? 0 : undefined, files: trailOn && trailCsv ? { '/card/demo/drive.csv': trailCsv } : undefined });
       // Boost starts 9 minutes into the drive. Hold the tires steady first, or the slow leak
       // in the tire script reaches LOW TIRE on the way there and covers the boost demo.
       if (boostOn) { if (clock.tire) for (let i = 0; i < 4; i++) clock.tire(i, 36); clock.skip(BOOST_SKIP); const c = clock; await new Promise(ok => { const t = setInterval(() => { if (c !== clock || !c.skipping()) { clearInterval(t); ok(); } }, 50); }); if (c !== clock) return; }
@@ -40,6 +62,7 @@
       onPage = null; { const go = clock.goto.bind(clock); clock.goto = pg => { onPage = pg; go(pg); }; for (const k of ['turn', 'press', 'click', 'longPress']) if (clock[k]) { const f = clock[k].bind(clock); clock[k] = (...x) => { onPage = null; return f(...x); }; } } status.textContent = ''; showHint(); window.__clock = clock; $('#pv-open').hidden = false;   // for testing from the console
       $('#fw').textContent = clock.version;
       buildFaults(); markRunning();
+      if (trailOn) trailScript(clock);
     } catch (e) { status.textContent = 'The firmware could not load. ' + (e && e.message ? e.message : ''); console.error(e); }
   }
   $$('.tabs [role=tab]').forEach(b => b.addEventListener('click', () => { if (b.dataset.case !== currentCase) mountClock(b.dataset.case); }));
@@ -54,7 +77,21 @@
   boostButtons();
   $$('[data-press]').forEach(b => b.addEventListener('click', () => {
     const want = b.dataset.press === 'boost'; if (want === boostOn && !boostLim && clock) { if (want) clock.goto('Gauges'); return; }
-    boostOn = want; boostLim = false; boostButtons(); mountClock(currentCase);
+    boostOn = want; boostLim = false; trailOff(); boostButtons(); mountClock(currentCase);
+  }));
+  function trailOff() { trailOn = false; trailSay.textContent = ''; $('#trail-go').setAttribute('aria-pressed', 'false'); }
+  $('#trail-go').addEventListener('click', async () => {
+    if (!clock) return;
+    if (!trailCsv) { try { trailCsv = new Uint8Array(await (await fetch('dist/trail-drive.csv?v=' + FW_STAMP)).arrayBuffer()); } catch (e) { trailSay.textContent = 'The trail drive could not load.'; return; } }
+    trailOn = true; boostOn = false; boostLim = false; boostButtons(); $('#trail-go').setAttribute('aria-pressed', 'true'); mountClock(currentCase);
+  });
+  $('#trail-skip').addEventListener('click', () => { if (clock && trailOn && !clock.skipping()) clock.skip(30000); });
+  $('#trail-road').addEventListener('click', () => { if (!trailOn) return; trailOff(); mountClock(currentCase); });
+  // SERVICE (firmware 0.99.226): the demo truck's service record. Each button leaves the page first, so the list opens at its top row.
+  $$('[data-svc]').forEach(b => b.addEventListener('click', async () => {
+    if (!clock) return; const c = clock, n = +b.dataset.svc;
+    c.goto('Clock'); await wait(350); if (c !== clock) return; c.goto('Maint'); if (n < 0) return;
+    await wait(700); for (let i = 0; i < n; i++) { c.turn(1); await wait(140); } c.click();
   }));
   mountClock(new URLSearchParams(location.search).get('v') === 'tacoma' ? 'tacoma' : '4runner');
 
@@ -122,7 +159,7 @@
   $('#pw-update').addEventListener('click', () => { if (!clock) return; clock.update('0.99.200', 1500000); pwState(true); pwSay.textContent = 'An update file landed on the card. The dash restarts, installs it with the bar filling, says UPDATED, and boots again.'; });
 
   // ── the pages ─────────────────────────────────────────────────────────────
-  const PAGES = [['Clock', 'Clock'], ['Gauges', 'Gauges'], ['Temp', 'Temp'], ['Speed', 'Speed'], ['Weather', 'Weather'], ['Solar', 'Solar'], ['Voltage', 'Voltage'], ['Level', 'Tilt'], ['Health', 'Health'], ['Trips', 'Trips'], ['Fuel', 'Fuel'], ['Towing', 'Towing'], ['Obd', 'Codes'], ['Records', 'Records'], ['Apps', 'Apps'], ['Settings', 'Settings']];
+  const PAGES = [['Clock', 'Clock'], ['Gauges', 'Gauges'], ['Temp', 'Temp'], ['Speed', 'Speed'], ['Weather', 'Weather'], ['Solar', 'Solar'], ['Voltage', 'Voltage'], ['Level', 'Tilt'], ['Health', 'Health'], ['Trips', 'Trips'], ['Trail', 'Trail'], ['Maint', 'Service'], ['Fuel', 'Fuel'], ['Towing', 'Towing'], ['Obd', 'Codes'], ['Records', 'Records'], ['Apps', 'Apps'], ['Settings', 'Settings']];
   const pc = $('#page-chips');
   PAGES.forEach(([name, label]) => { const b = document.createElement('button'); b.className = 'btn ghost'; b.type = 'button'; b.textContent = label; b.addEventListener('click', () => clock && clock.goto(name)); pc.appendChild(b); });
 
@@ -154,7 +191,7 @@
   }
   // Over-boost is a setting, not a fault the firmware plays: boost sensor on, limit at 5 psi,
   // clock restarted a little before the drive's first hard pull.
-  function runOverboost() { if (!clock) return; boostOn = true; boostLim = true; boostButtons(); mountClock(currentCase); }
+  function runOverboost() { if (!clock) return; trailOff(); boostOn = true; boostLim = true; boostButtons(); mountClock(currentCase); }
   function buildFaults() {
     for (const g in GROUPS) {
       const box = $('#faults [data-group="' + g + '"]'); box.innerHTML = '';

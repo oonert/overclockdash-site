@@ -170,6 +170,7 @@
         if (opts.serial) m.ENV.EMU_SERIAL = '1';   // the firmware's serial log to the console (debugging)
         if (opts.fw === 'v2') m.ENV.EMU_COPRO = '1';   // 0.99.197 (website chat): the V2 board's coprocessor link on, no programming clip
         if (saved) m.FS.writeFile(NVS_PATH, saved);
+        if (opts.files) for (const p in opts.files) m.FS.writeFile(p, opts.files[p]);   // 2026-12-20 (website chat): swap a card file before boot (the demo's trail drive)
       }],
     });
     // Settings asked for by the page go in after the saved ones, before boot.
