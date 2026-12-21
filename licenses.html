@@ -47,22 +47,23 @@
 <p>The OVERCLOCK wordmark on the startup screen is set in Archivo Black by Omnibus-Type, used under the SIL Open Font License 1.1. Copyright 2012 The Archivo Black Project Authors.</p>
 <p>Guide signs on the clock are set in Roboto Condensed by Christian Robertson for Google, used under the SIL Open Font License 1.1.</p>
 <p>The digital numerals are drawn by OVERCLOCK's own segment renderer and are not a licensed typeface.</p>
-<p>The small built-in font used for fine print is part of the Adafruit GFX Library, credited below.</p>
+<p>Some screens use Oxanium by Severin Meyer, under the SIL Open Font License 1.1.</p>
+<p>The small built-in font used for fine print is part of the Adafruit GFX Library, credited below. The library also includes FreeSans from GNU FreeFont, used under the GPL 3 with the font exception.</p>
 <h2>Open source software</h2>
 <p>OVERCLOCK's firmware includes the following open source software. Each is used under its own license, and the license text is included with the firmware source. The browser demo on this site is the same firmware compiled to run in a browser, using the Emscripten runtime (MIT License and the University of Illinois/NCSA license).</p>
 <ul class="lic">
-<li>Adafruit GFX Library, Adafruit BusIO, Adafruit INA219, Adafruit MPU6050 and Adafruit Unified Sensor, by Adafruit Industries (BSD and MIT licenses)</li>
+<li>Adafruit GFX Library, Adafruit ST7735 and ST7789 Library, Adafruit BusIO, Adafruit INA219, Adafruit MPU6050 and Adafruit Unified Sensor, by Adafruit Industries (BSD, MIT and Apache 2.0 licenses)</li>
 <li>Arduino core for the ESP32, by Espressif Systems (LGPL 2.1)</li>
-<li>ESP-IDF, by Espressif Systems (Apache License 2.0)</li>
+<li>ESP-IDF, by Espressif Systems (Apache License 2.0), with FreeRTOS (MIT License), lwIP (BSD license) and Mbed TLS (Apache License 2.0)</li>
 <li>NimBLE-Arduino, by h2zero, built on Apache NimBLE (Apache License 2.0)</li>
 <li>TinyGPSPlus, by Mikal Hart (LGPL 2.1)</li>
 <li>RTClib, by Adafruit Industries and JeeLabs (MIT License)</li>
 <li>TJpg_Decoder, by Bodmer, built on TJpgDec by ChaN (MIT License and the TJpgDec license)</li>
-<li>DallasTemperature, by Miles Burton and contributors (LGPL 2.1)</li>
+<li>DallasTemperature, by Miles Burton and contributors (MIT License)</li>
 <li>OneWire, by Paul Stoffregen and contributors (MIT License)</li>
 <li>QR Code generator library, by Project Nayuki (MIT License)</li>
 </ul>
-<p>In line with the LGPL, those libraries are used unmodified and their source is available from their authors; write to hello@overclockdash.com if you need the exact versions used.</p>
+<p>The Arduino core for the ESP32 and TinyGPSPlus are used under the LGPL 2.1. OVERCLOCK uses them unmodified, and their source is available from their authors. The license text is at <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">gnu.org</a>. If you want to relink the firmware with your own version of these libraries, write to hello@overclockdash.com. We will send the object files for your firmware version and the exact library versions.</p>
 <h2>Everything else</h2>
 <p>The case and board renders are from our own design files, the 3D models from our own CAD and board files, the screens from the firmware itself, and the slideshow pictures were drawn for this site. Trademarks are listed on the <a href="terms.html">terms page</a>.</p>
 
