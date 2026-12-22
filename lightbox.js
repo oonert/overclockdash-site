@@ -37,6 +37,7 @@
     zv.classList.remove('on'); vimg.removeAttribute('src');
     document.body.style.position = ''; document.body.style.top = ''; document.body.style.left = ''; document.body.style.right = '';
     window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    const back = opener && (opener.closest('button, a') || opener); if (back && back.focus) back.focus({ preventScroll: true });
   }
   all.forEach(im => {
     im.classList.add('zoomable');
@@ -49,7 +50,7 @@
   zv.querySelector('.zv-prev').onclick = () => show(i - 1);
   zv.querySelector('.zv-next').onclick = () => show(i + 1);
   zv.addEventListener('click', (e) => { if ((e.target === zv || e.target.tagName === 'FIGURE') && !zv.classList.contains('zoomed')) close(); });
-  document.addEventListener('keydown', (e) => { if (!zv.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  document.addEventListener('keydown', (e) => { if (!zv.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'Tab') { const f = Array.from(zv.querySelectorAll('button')).filter(b => b.offsetParent); if (f.length) { const k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } } if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   // Pinch to zoom, drag to pan, double-tap to zoom in or out. The site turns
   // off the browser's own pinch (it breaks the live clock), so the viewer does it.
   let sc = 1, tx = 0, ty = 0, pinch = null, pan = null, tap = null, lastTap = null;

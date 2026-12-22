@@ -258,6 +258,7 @@ footer .legal + .legal { margin-top: 8px; }
 footer.foot-small { position: static; min-height: 0; display: block; background: var(--ground); color: var(--muted); padding: 24px var(--margin) 28px; color: var(--muted); font-size: var(--t-small); border-top: 1px solid #222; }
 .foot-small p { margin: 0 0 6px; }
 .foot-small a { color: var(--amber); text-decoration: none; }
+.foot-small p a, p a[href^="mailto:"] { text-decoration: underline; }
 .foot-small a:hover { text-decoration: underline; }
 footer .legal a { color: #3a3630; }
 .form-note { margin: 12px 0 0; font-size: var(--t-small); color: var(--muted); }

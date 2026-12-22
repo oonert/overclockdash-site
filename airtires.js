@@ -38,6 +38,7 @@
       g.querySelector('text').textContent = Math.round(v);
       g.classList.toggle('on', i === pick); g.classList.toggle('low', v < LOW && v >= FLAT); g.classList.toggle('flat', v < FLAT);
       g.setAttribute('aria-pressed', String(i === pick));
+      g.setAttribute('aria-label', NAMES[i] + ', ' + Math.round(v) + ' PSI');
     });
   }
   function troubleButtons() { $$('[data-trouble]').forEach((b) => b.setAttribute('aria-pressed', String(!!runs[pick] && runs[pick].kind === b.dataset.trouble))); }

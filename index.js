@@ -105,7 +105,10 @@
   // they leave the screen, so a first visit does not pull every video at once.
   // The top clip still plays straight away.
   const clips = $$('video[data-play]');
-  if ('IntersectionObserver' in window) {
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) {
+    $$('video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; v.preload = 'none'; });
+  } else if ('IntersectionObserver' in window) {
     const vo = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }

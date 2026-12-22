@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=20261221a">
+<link rel="stylesheet" href="site.css?v=20261222a">
 <style>
 .dv { --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --one:#ffb000;
       --grid:#333; --axis:#5a5a5a; --tick:#c9c1b5; --panel:#1b1b1b; }
@@ -162,7 +162,7 @@ details.tbl th:first-child, details.tbl td:first-child { text-align:left; }
 </main>
 <footer class="foot-small">
   <p>&copy; 2026 OVERCLOCK Field Computer. Questions? <a href="mailto:hello@overclockdash.com">hello@overclockdash.com</a></p>
-  <nav class="foot-links" aria-label="Site"><div><b>Product</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="demo.html">Demo</a><a href="3d.html">3D</a><a href="data.html">Data</a><a href="games.html">Games</a><a href="trail.html">Trail</a><a href="maintenance.html">Service record</a><a href="photos.html">Photos</a></div><div><b>Help</b><a href="faq.html">Questions</a><a href="install.html">Install</a><a href="power.html">Power</a><a href="senders.html">Senders</a><a href="dongles.html">Dongles</a><a href="compare.html">vs ScanGauge and UltraGauge</a></div><div><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licenses.html">Licenses</a><a href="map-data.html">Map data</a><a href="regulatory.html">Regulatory</a></div><div><b>Follow</b><a href="https://www.facebook.com/overclockfieldcomputer">Facebook</a><a href="https://www.instagram.com/overclockfieldcomputer">Instagram</a></div></nav>
+  <nav class="foot-links" aria-label="Site"><div><b>Product</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="demo.html">Demo</a><a href="3d.html">3D</a><a href="data.html">Data</a><a href="games.html">Games</a><a href="trail.html">Trail</a><a href="maintenance.html">Service record</a><a href="photos.html">Photos</a></div><div><b>Help</b><a href="faq.html">Questions</a><a href="install.html">Install</a><a href="power.html">Power</a><a href="senders.html">Senders</a><a href="dongles.html">Dongles</a><a href="compare.html">vs ScanGauge and UltraGauge</a></div><div><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a><a href="licenses.html">Licenses</a><a href="map-data.html">Map data</a><a href="regulatory.html">Regulatory</a></div><div><b>Follow</b><a href="https://www.facebook.com/overclockfieldcomputer">Facebook</a><a href="https://www.instagram.com/overclockfieldcomputer">Instagram</a></div></nav>
   <p>Contains FCC ID: 2AC7Z-ESP32WROOM32E</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
@@ -180,7 +180,7 @@ function el(tag, a, p){ const e=document.createElementNS(NS,tag); for(const k in
 function txt(p, x, y, s, cls, anchor){ const t=el('text',{x,y,class:cls||'t','text-anchor':anchor||'start'},p); t.textContent=s; return t; }
 function lin(d0,d1,r0,r1){ const f=v=>r0+(v-d0)/(d1-d0)*(r1-r0); f.inv=p=>d0+(p-r0)/(r1-r0)*(d1-d0); f.d=[d0,d1]; return f; }
 function nice(a,b,n){ const span=b-a, raw=span/Math.max(1,n), mag=Math.pow(10,Math.floor(Math.log10(raw))); const st=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||mag*10; const lo=Math.floor(a/st+1e-9)*st, hi=Math.ceil(b/st-1e-9)*st; const out=[]; for(let v=lo; v<=hi+1e-9; v+=st) out.push(+v.toFixed(6)); return {ticks:out, lo, hi}; }
-function svg(host, h){ host.innerHTML=''; const w=host.clientWidth; const s=el('svg',{width:w,height:h,viewBox:`0 0 ${w} ${h}`,role:'img'},host); return [s,w]; }
+function svg(host, h){ host.innerHTML=''; const w=host.clientWidth; const sec=host.closest('section'); const hd=sec&&sec.querySelector('h2,h3'); const s=el('svg',{width:w,height:h,viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':'Chart: '+(hd?hd.textContent.trim():'drive data')},host); return [s,w]; }
 function grid(s, y, x0, x1, tks, f){ const g=el('g',{class:'grid'},s), a=el('g',{class:'ax'},s); tks.forEach(v=>{ el('line',{x1:x0,x2:x1,y1:y(v),y2:y(v)},g); txt(a,x0-8,y(v)+4,f?f(v):fmt(v),'t','end'); }); }
 function xaxis(s, x, y0, tks, f){ const a=el('g',{class:'ax'},s); el('line',{x1:x.d? x(x.d[0]):0, x2:x(x.d[1]), y1:y0, y2:y0, class:'base'},s); tks.forEach(v=>txt(a,x(v),y0+18,f?f(v):fmt(v),'t','middle')); }
 function path(xs, ys, x, y){ let d='', pen=false; for(let i=0;i<xs.length;i++){ const v=ys[i]; if(v==null||isNaN(v)){pen=false;continue;} d+=(pen?'L':'M')+x(xs[i]).toFixed(1)+' '+y(v).toFixed(1); pen=true; } return d; }

@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=20261221a">
+<link rel="stylesheet" href="site.css?v=20261222a">
 <link rel="stylesheet" href="3d.css?v=20261109a">
 </head>
 <body class="demo three">
@@ -36,9 +36,9 @@
   <section class="stage-head">
     <h1>IN 3D</h1>
     <div class="tabs" role="group" aria-label="Which model">
-      <button id="m-4runner" role="tab" aria-pressed="true" aria-selected="true">4Runner</button>
-      <button id="m-tacoma" role="tab" aria-pressed="false" aria-selected="false">Tacoma</button>
-      <button id="m-board" role="tab" aria-pressed="false" aria-selected="false">Circuit board</button>
+      <button id="m-4runner" aria-pressed="true">4Runner</button>
+      <button id="m-tacoma" aria-pressed="false">Tacoma</button>
+      <button id="m-board" aria-pressed="false">Circuit board</button>
     </div>
   </section>
   <div class="stage" id="stage">
@@ -57,7 +57,7 @@
 </main>
 <footer class="foot-small">
   <p>&copy; 2026 OVERCLOCK Field Computer. Questions? <a href="mailto:hello@overclockdash.com">hello@overclockdash.com</a></p>
-  <nav class="foot-links" aria-label="Site"><div><b>Product</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="demo.html">Demo</a><a href="3d.html">3D</a><a href="data.html">Data</a><a href="games.html">Games</a><a href="trail.html">Trail</a><a href="maintenance.html">Service record</a><a href="photos.html">Photos</a></div><div><b>Help</b><a href="faq.html">Questions</a><a href="install.html">Install</a><a href="power.html">Power</a><a href="senders.html">Senders</a><a href="dongles.html">Dongles</a><a href="compare.html">vs ScanGauge and UltraGauge</a></div><div><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licenses.html">Licenses</a><a href="map-data.html">Map data</a><a href="regulatory.html">Regulatory</a></div><div><b>Follow</b><a href="https://www.facebook.com/overclockfieldcomputer">Facebook</a><a href="https://www.instagram.com/overclockfieldcomputer">Instagram</a></div></nav>
+  <nav class="foot-links" aria-label="Site"><div><b>Product</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="demo.html">Demo</a><a href="3d.html">3D</a><a href="data.html">Data</a><a href="games.html">Games</a><a href="trail.html">Trail</a><a href="maintenance.html">Service record</a><a href="photos.html">Photos</a></div><div><b>Help</b><a href="faq.html">Questions</a><a href="install.html">Install</a><a href="power.html">Power</a><a href="senders.html">Senders</a><a href="dongles.html">Dongles</a><a href="compare.html">vs ScanGauge and UltraGauge</a></div><div><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a><a href="licenses.html">Licenses</a><a href="map-data.html">Map data</a><a href="regulatory.html">Regulatory</a></div><div><b>Follow</b><a href="https://www.facebook.com/overclockfieldcomputer">Facebook</a><a href="https://www.instagram.com/overclockfieldcomputer">Instagram</a></div></nav>
   <p>Contains FCC ID: 2AC7Z-ESP32WROOM32E</p>
 </footer>
 
@@ -69,7 +69,7 @@
   document.addEventListener('touchmove', e => { if (e.scale !== undefined && e.scale !== 1 && held(e)) e.preventDefault(); }, { passive: false });
 })();
 </script>
-<script src="overclock.js?v=20261209a"></script>
+<script src="overclock.js?v=20261222a"></script>
 <script src="demo_truck.js?v=20261109a"></script>
 <script type="module">
 import {THREE, OrbitControls, GLTFLoader, MeshoptDecoder, RoomEnvironment} from './lib/three-viewer.js?v=20261109a';   // Three.js 0.169 and its loaders, bundled
@@ -168,7 +168,7 @@ function frame(obj,dir){
 function homeDir(){ return mode==='board'? new THREE.Vector3(0.35,1,0.55).multiplyScalar(back?-1:1).setX(0.35) : back? new THREE.Vector3(0.55,0.45,-1): new THREE.Vector3(-0.62,0.32,1); }
 async function show(m){
   mode=m; back=false; hideCard();
-  for(const b of ['4runner','tacoma','board']){ const el=document.getElementById('m-'+b); el.setAttribute('aria-pressed',String(b===m)); el.setAttribute('aria-selected',String(b===m)); }
+  for(const b of ['4runner','tacoma','board']){ const el=document.getElementById('m-'+b); el.setAttribute('aria-pressed',String(b===m)); }
   document.getElementById('flip').textContent = m==='board' ? 'Show bottom' : 'Show back';
   const file = m==='board' ? 'board.gltf.json?v=20261116a' : `clock_${m}.gltf.json`;      // the board is V2 Rev.2 (2026-11-16)
   document.getElementById('loading').hidden=false;

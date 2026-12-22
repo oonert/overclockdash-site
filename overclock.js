@@ -117,7 +117,7 @@
     root.style.cssText = 'display:inline-flex;flex-direction:column;align-items:center;gap:12px;padding:8px;user-select:none;-webkit-user-select:none;touch-action:none;';
     const canvas = document.createElement('canvas');
     canvas.tabIndex = 0;
-    canvas.style.cssText = 'image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000;outline:none;';
+    canvas.style.cssText = 'image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000;';
     // In a case picture: the canvas sits in the screen opening, the picture
     // over it (clicks and the wheel pass through the picture to the canvas).
     const frame = typeof opts.frame === 'string' ? FRAMES[opts.frame] : opts.frame;
@@ -130,7 +130,7 @@
       box.style.cssText = 'position:relative;width:' + fw + 'px;height:' + fh + 'px;';
       const img = document.createElement('img');
       img.src = typeof opts.frame === 'string' ? SCRIPT_DIR + frame.src : frame.src;   // built-in: next to overclock.js; yours: as given
-      img.draggable = false;
+      img.draggable = false; img.alt = '';
       img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;';
       const hole = document.createElement('div');            // black behind the panel
       hole.style.cssText = 'position:absolute;background:#000;left:' + (frame.screen[0] * 100) + '%;top:' + (frame.screen[1] * 100) + '%;width:' + (frame.screen[2] * 100) + '%;height:' + (frame.screen[3] * 100) + '%;';
@@ -147,7 +147,7 @@
       dial.className = 'overclock-dial';
       dial.tabIndex = 0;
       dial.title = 'Drag or scroll to turn, click, hold';
-      dial.style.cssText = 'width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#555,#111 70%);border:2px solid #333;position:relative;cursor:grab;outline:none;box-shadow:0 2px 6px #000;';
+      dial.style.cssText = 'width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#555,#111 70%);border:2px solid #333;position:relative;cursor:grab;box-shadow:0 2px 6px #000;';
       const mark = document.createElement('div');
       mark.style.cssText = 'position:absolute;left:50%;top:6px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:#ffb000;';
       dial.appendChild(mark);
