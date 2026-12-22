@@ -615,6 +615,7 @@ section.page .sub, .doc-main, .story, #roadtrip .rt-sub, #boost .rt-sub, .band-n
 .feat li b, .wont li b { font-size: 24px; }
 .pvh-text .fine { font-size: 15px; }
 .bar nav a { font-size: 18px; }
+@media (min-width: 761px) and (max-width: 860px) { .bar nav { gap: 18px; } .bar nav a { font-size: 16px; } }
 
 /* A FIELD COMPUTER, NOT A GAUGE: two halves. The three points and the invitation on the
    left, the phone on the right, where three thin columns and a floating phone used to be. */
@@ -645,8 +646,8 @@ section.page .sub, .doc-main, .story, #roadtrip .rt-sub, #boost .rt-sub, .band-n
 /* FACTORY FIT: the photo links are buttons; the three steps sit in a ruled band of their
    own; the four points below run four across so none is left alone on a row. */
 #install .photo-more { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; max-width: none; }
-#install .photo-more a.btn { color: var(--ink); font-size: 17px; }
-#install .photo-more a.btn:hover { color: var(--ink); }
+#install .photo-more a.btn { font-size: 17px; }
+#install .photo-more a.btn.ghost, #install .photo-more a.btn.ghost:hover { color: var(--ink); }
 #install .install-steps { margin-top: 48px; padding-top: 32px; border-top: 1px solid #2a2a2a; column-gap: clamp(24px, 3vw, 56px); }
 #install .install-steps li { font-size: 19px; line-height: 1.45; }
 #install > .feat { margin: 44px var(--margin) 0; padding: 32px 0 0; border-top: 1px solid #2a2a2a; column-gap: clamp(24px, 3vw, 56px); }
