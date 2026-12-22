@@ -111,13 +111,32 @@
   } else if ('IntersectionObserver' in window) {
     const vo = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (e.isIntersecting) { if (v.dataset.held) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       else if (!v.paused) v.pause();
     }), { rootMargin: '300px 0px' });
     clips.forEach(v => vo.observe(v));
   } else {
     clips.forEach(v => { v.preload = 'auto'; v.autoplay = true; v.play(); });
   }
+
+  // A pause button on each clip that plays by itself in a loop. It sits outside
+  // any link around the clip, so a click on it does not follow the link.
+  if (!calm) $$('video[loop]:not([controls])').forEach(v => {
+    const link = v.closest('a'), host = (link || v).parentElement;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'vpause'; b.setAttribute('aria-label', 'Pause video');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="vp-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="vp-play" d="M8 5l11 7-11 7z"/></svg>';
+    host.appendChild(b);
+    const place = () => { const r = v.getBoundingClientRect(), h = host.getBoundingClientRect(); b.style.left = (r.left - h.left + 10) + 'px'; b.style.top = (r.bottom - h.top - 50) + 'px'; b.hidden = !r.width || getComputedStyle(v).visibility === 'hidden'; };
+    place(); if ('ResizeObserver' in window) { const ro = new ResizeObserver(place); ro.observe(v); ro.observe(host); }
+    addEventListener('resize', place); v.addEventListener('loadedmetadata', place);
+    b.addEventListener('click', () => {
+      const held = !v.dataset.held;
+      if (held) { v.dataset.held = '1'; v.pause(); } else { delete v.dataset.held; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      b.classList.toggle('held', held); b.setAttribute('aria-label', held ? 'Play video' : 'Pause video'); place();
+    });
+  });
 
 })();
 

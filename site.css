@@ -259,6 +259,13 @@ footer.foot-small { position: static; min-height: 0; display: block; background:
 .foot-small p { margin: 0 0 6px; }
 .foot-small a { color: var(--amber); text-decoration: none; }
 .foot-small p a, p a[href^="mailto:"] { text-decoration: underline; }
+/* pause button on a looping clip */
+.vpause { position: absolute; z-index: 3; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: .75; transition: opacity .2s, background .2s; }
+.vpause[hidden] { display: none; }
+.vpause:hover, .vpause:focus-visible, .vpause.held { opacity: 1; background: rgba(0,0,0,.85); }
+.vpause svg { fill: currentColor; }
+.vpause .vp-play, .vpause.held .vp-pause { display: none; }
+.vpause.held .vp-play { display: inline; }
 .foot-small a:hover { text-decoration: underline; }
 footer .legal a { color: #3a3630; }
 .form-note { margin: 12px 0 0; font-size: var(--t-small); color: var(--muted); }
