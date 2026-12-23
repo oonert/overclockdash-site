@@ -215,6 +215,9 @@ section.page .sub.small { font-size: var(--t-small); color: var(--muted); margin
 .try-card { display: block; text-decoration: none; background: var(--panel); padding: 24px; transition: transform .25s var(--ease), background .2s; }
 .try-card:hover { background: var(--panel-3); transform: translateY(-4px); }
 .try-card img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+.render-wide { display: block; margin: 48px var(--margin) 0; }
+.render-wide img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .render-wide { margin: 40px 0 0; } .render-wide img { height: 54vw; object-fit: cover; object-position: 62% 50%; } }
 .try-card span { display: block; margin-top: 16px; font-size: 20px; font-weight: 700; }
 @media (max-width: 760px) { .try { grid-template-columns: 1fr; } }
 
